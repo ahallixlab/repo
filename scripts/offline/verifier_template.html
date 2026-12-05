@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepTradeSim — Vérificateur de blockchain (hors ligne)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#dde1e8;--ok:#0a7d3b;--okbg:#e5f5ec;--ko:#b42318;--kobg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4de;--acc:#0b5cab}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--card:#181e28;--ink:#e8ecf3;--mute:#9aa5b8;--line:#2a3342;--ok:#4cd387;--okbg:#12301f;--ko:#ff8a80;--kobg:#3a1714;--warn:#ffc65c;--warnbg:#33260a;--acc:#6fb1ff}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1050px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 10px}p.sub{margin:0 0 16px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--mute);font-size:12.5px}
+button{font:inherit;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:var(--acc);color:#fff;font-weight:600}
+button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.verdict{border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px;margin:12px 0;display:none}
+.verdict.ok{display:block;background:var(--okbg);color:var(--ok)}.verdict.ko{display:block;background:var(--kobg);color:var(--ko)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tag{display:inline-block;min-width:48px;text-align:center;border-radius:6px;padding:1px 8px;font-weight:700;font-size:12.5px}
+.PASS{background:var(--okbg);color:var(--ok)}.FAIL{background:var(--kobg);color:var(--ko)}.WARN,.SKIP{background:var(--warnbg);color:var(--warn)}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-all}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:260px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:340px;font-size:12px}
+.note{color:var(--mute);font-size:13px}.hl{background:var(--warnbg);color:var(--warn);padding:2px 6px;border-radius:5px}
+progress{width:100%;height:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>DeepTradeSim — Vérificateur de blockchain <span class="note">(fonctionne hors ligne, sans serveur, sans installation)</span></h1>
+<p class="sub">Cette page contient une copie complète de la chaîne et recalcule <b>dans votre navigateur</b> toutes les empreintes SHA-256, les arbres de Merkle, les signatures Ed25519 et le journal d'ancres. Rien n'est envoyé sur Internet.</p>
+
+<div class="card">
+  <h2>État annoncé de la chaîne (version livrée)</h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" style="margin-top:10px">Clé de sécurité = empreinte SHA-256 de la tête de chaîne : <code id="headShow"></code></p>
+</div>
+
+<div class="card">
+  <h2>1 · Vérification complète</h2>
+  <div class="row"><button id="go">▶ Vérifier maintenant</button><button class="sec" id="tamper" disabled>⚠ Simuler une falsification</button><button class="sec" id="reset" disabled>↺ Annuler la falsification</button></div>
+  <progress id="prog" value="0" max="100" style="margin-top:12px;display:none"></progress>
+  <div id="verdict" class="verdict"></div>
+  <table id="checks" style="margin-top:8px"></table>
+  <p class="note" id="tamperInfo"></p>
+</div>
+
+<div class="card">
+  <h2>2 · Comparer avec la clé de sécurité annoncée</h2>
+  <p class="note">Collez l'empreinte de tête donnée en classe (ou imprimée sur la diapositive / dans le rapport). Elle est comparée à la tête <b>recalculée</b> depuis les blocs, pas à une valeur stockée.</p>
+  <div class="row"><input type="text" id="pinIn" placeholder="empreinte SHA-256 (64 caractères hexadécimaux)"><button class="sec" id="pinGo">Comparer</button></div>
+  <div id="pinOut" class="note" style="margin-top:8px"></div>
+</div>
+
+<div class="card">
+  <h2>3 · Explorateur de blocs</h2>
+  <div class="row"><label>Bloc n° <input type="number" id="bi" min="0" value="0" style="min-width:100px"></label><button class="sec" id="bgo">Afficher</button><button class="sec" id="blast">Dernier bloc</button></div>
+  <div id="bout" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+  <h2>Ce que cette vérification prouve — et ne prouve pas</h2>
+  <ul class="note">
+    <li><b>Prouve</b> : chaque bloc est cohérent (hash, lien <code>previous_hash</code>, racine de Merkle, signatures) ; toute modification d'un événement passé casse la chaîne à partir de ce bloc ; la copie embarquée est identique au fichier ancré (SHA-256 de <code>chain.json</code>).</li>
+    <li><b>Ne prouve pas</b> : qu'une personne détenant toutes les clés privées n'a pas réécrit toute l'histoire — c'est le rôle de la <b>clé de sécurité épinglée hors du projet</b> (section 2). Détecter une altération n'est pas l'empêcher.</li>
+    <li>Blocs 0–982 : rejeu historique signé par l'outil de migration. Rotation de clés au bloc 983 : attestée par l'ancre uniquement (anciennes clés perdues).</li>
+  </ul>
+  <p class="note" id="buildInfo"></p>
+</div>
+</main>
+<script id="payload" type="application/octet-stream">__PAYLOAD_B64__</script>
+<script>
+"use strict";
+// ---------- JSON qui conserve la notation exacte des nombres (nécessaire pour retrouver les hash calculés par Python)
+class Num{constructor(l){this.l=l}valueOf(){return parseFloat(this.l)}toString(){return this.l}}
+function parseJSON(s){let i=0;const ws=()=>{while(i<s.length&&" \n\r\t".includes(s[i]))i++};
+ function val(){ws();const c=s[i];
+  if(c==="{"){i++;const o={};ws();if(s[i]==="}"){i++;return o}for(;;){ws();const k=str();ws();i++;o[k]=val();ws();if(s[i]===","){i++;continue}i++;return o}}
+  if(c==="["){i++;const a=[];ws();if(s[i]==="]"){i++;return a}for(;;){a.push(val());ws();if(s[i]===","){i++;continue}i++;return a}}
+  if(c==='"')return str();
+  if(s.startsWith("true",i)){i+=4;return true}if(s.startsWith("false",i)){i+=5;return false}if(s.startsWith("null",i)){i+=4;return null}
+  const m=/-?\d+(\.\d+)?([eE][+-]?\d+)?/y;m.lastIndex=i;const r=m.exec(s);if(!r)throw new Error("JSON invalide @"+i);i+=r[0].length;return new Num(r[0])}
+ function str(){const st=i;i++;while(s[i]!=='"'){if(s[i]==="\\")i++;i++}i++;return JSON.parse(s.slice(st,i))}
+ const v=val();return v}
+// ---------- sérialisation canonique identique à Python : json.dumps(sort_keys=True, separators=(",",":"), ensure_ascii=True)
+function qs(t){let o='"';for(const ch of t){const c=ch.codePointAt(0);
+  if(ch==='"')o+='\\"';else if(ch==="\\")o+="\\\\";else if(ch==="\n")o+="\\n";else if(ch==="\r")o+="\\r";else if(ch==="\t")o+="\\t";else if(ch==="\b")o+="\\b";else if(ch==="\f")o+="\\f";
+  else if(c>=0x20&&c<=0x7e)o+=ch;
+  else if(c>0xffff){const v=c-0x10000;o+="\\u"+(0xd800+(v>>10)).toString(16).padStart(4,"0")+"\\u"+(0xdc00+(v&0x3ff)).toString(16).padStart(4,"0")}
+  else o+="\\u"+c.toString(16).padStart(4,"0")}return o+'"'}
+function canon(v){if(v===null)return"null";if(v===true)return"true";if(v===false)return"false";if(v instanceof Num)return v.l;if(typeof v==="string")return qs(v);
+ if(Array.isArray(v))return"["+v.map(canon).join(",")+"]";
+ return"{"+Object.keys(v).sort().map(k=>qs(k)+":"+canon(v[k])).join(",")+"}"}
+// ---------- primitives
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const unhex=h=>{const a=new Uint8Array(h.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(h.substr(2*i,2),16);return a};
+const sha=async(d)=>hex(await crypto.subtle.digest("SHA-256",typeof d==="string"?enc.encode(d):d));
+const hashObj=o=>sha(canon(o));
+const cat=(...p)=>{const n=p.reduce((a,x)=>a+x.length,0),o=new Uint8Array(n);let k=0;for(const x of p){o.set(x,k);k+=x.length}return o};
+const leaf=h=>sha(cat(new Uint8Array([0]),unhex(h)));
+const node=(l,r)=>sha(cat(new Uint8Array([1]),unhex(l),unhex(r)));
+const EMPTY=await0();function await0(){return"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+async function merkle(txh){if(!txh.length)return EMPTY;let lv=[];for(const h of txh)lv.push(await leaf(h));
+ while(lv.length>1){const n=[];for(let i=0;i<lv.length;i+=2)n.push(i+1<lv.length?await node(lv[i],lv[i+1]):lv[i]);lv=n}return lv[0]}
+const keyCache=new Map();let EDOK=null;
+async function edVerify(pub,msgHex,sigHex){
+ if(EDOK===null){try{await crypto.subtle.importKey("raw",new Uint8Array(32),{name:"Ed25519"},false,["verify"]);EDOK=true}catch(e){EDOK=("importKey" in crypto.subtle)?false:false}}
+ if(!EDOK)return null;
+ try{let k=keyCache.get(pub);if(!k){k=await crypto.subtle.importKey("raw",unhex(pub),{name:"Ed25519"},false,["verify"]);keyCache.set(pub,k)}
+  return await crypto.subtle.verify({name:"Ed25519"},k,unhex(sigHex),unhex(msgHex))}catch(e){return false}}
+// ---------- données
+let D=null,CH=null,LV=null,AN=null,PIN=null,BLOCKS=[],SEG=[];
+async function load(){
+ const b64=document.getElementById("payload").textContent.trim();const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+ const ds=new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip")));D=JSON.parse(await ds.text());
+ CH=parseJSON(D.chain);LV=D.live.split("\n").filter(x=>x.trim()).map(parseJSON);AN=D.anchors.split("\n").filter(x=>x.trim()).map(parseJSON);PIN=JSON.parse(D.pin);
+ const hist=CH.blocks.map(b=>({b,reg:CH.registry,seg:"HIST"}));const live=LV.slice(1).filter(r=>r.record==="BLOCK").map(r=>({b:r.block,reg:LV[0].registry,seg:"LIVE"}));
+ BLOCKS=[...hist,...live];
+}
+const N=v=>v instanceof Num?v.valueOf():v;
+function kpis(){const nb=BLOCKS.length;let tx=0;const kinds={};for(const x of BLOCKS){tx+=x.b.transactions.length;if(x.seg==="LIVE"){const k=x.b.metadata.run_kind||"?";kinds[k]=(kinds[k]||0)+1}}
+ const head=BLOCKS[nb-1].b;const dates=[];for(const x of BLOCKS)for(const t of x.b.transactions)if(/^20\d\d-\d\d-\d\d$/.test(t.event_date))dates.push(t.event_date);dates.sort();
+ const K=[["Blocs",nb],["Transactions",tx],["Tête (n°)","#"+head.index],["Dernière séance",dates[dates.length-1]||"—"],["Ancres",AN.length],["Signatures Ed25519",tx+nb-1]];
+ document.getElementById("kpis").innerHTML=K.map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join("");
+ document.getElementById("headShow").textContent=head.hash;
+ document.getElementById("buildInfo").textContent="Données embarquées le "+D.built_utc+" · fichier chain.json "+D.chain_bytes+" octets · "+D.note}
+// ---------- vérification
+const rows=[];function add(s,c,d){rows.push([s,c,d||""])}
+async function verifyAll(setP){
+ rows.length=0;const bad=[];let firstBad=null;
+ // 1. ancres
+ let prev="0".repeat(64),aok=true,adet=AN.length+" ancres chaînées";
+ for(let i=0;i<AN.length;i++){const e=AN[i];const body={seq:e.seq,utc:e.utc,prev_anchor_hash:e.prev_anchor_hash,payload:e.payload};
+  if(e.prev_anchor_hash!==prev){aok=false;adet="ancre #"+i+" : lien rompu";break}
+  if(await hashObj(body)!==e.anchor_hash){aok=false;adet="ancre #"+i+" : hash ≠ recalcul";break}prev=e.anchor_hash}
+ add(aok?"PASS":"FAIL","Journal d'ancres (chaîne de hash)",adet);
+ // 2. fichier historique == ancre
+ const fh=await sha(D.chain);const A0=AN[0].payload.segments?.historical?.sha256||AN[AN.length-1].payload.segments.historical.sha256;
+ add(fh===A0?"PASS":"FAIL","Copie embarquée de chain.json = fichier ancré (SHA-256)",fh.slice(0,16)+"… "+(fh===A0?"identique à l'ancre":"DIFFÉRENT de l'ancre"));
+ // 3. blocs
+ let nHash=0,nLink=0,nMerk=0,nTx=0,nSig=0,nSigSkip=0,nBlk=0,fail=[];
+ const total=BLOCKS.length;
+ for(let k=0;k<total;k++){const {b,reg}=BLOCKS[k];const bi=N(b.index);
+  const hdr={index:b.index,timestamp:b.timestamp,previous_hash:b.previous_hash,merkle_root:b.merkle_root,metadata:b.metadata,version:b.version};
+  const h=await hashObj(hdr);if(h!==b.hash)fail.push([bi,"hash du bloc ≠ recalcul"]);else nHash++;
+  if(k>0){if(b.previous_hash!==BLOCKS[k-1].b.hash)fail.push([bi,"previous_hash ≠ hash du bloc précédent"]);else nLink++}else nLink++;
+  if(bi!==k)fail.push([bi,"index non continu"]);
+  const txh=[];for(const t of b.transactions){const body={tx_type:t.tx_type,cycle_id:t.cycle_id,event_date:t.event_date,payload:t.payload,signer_id:t.signer_id,created_at:t.created_at,nonce:t.nonce};
+   const th=await hashObj(body);if(th!==t.tx_hash)fail.push([bi,"hash de transaction ≠ recalcul ("+t.tx_type+")"]);else nTx++;txh.push(t.tx_hash);
+   const pub=reg[t.signer_id];if(!pub||!t.signature){fail.push([bi,"signataire inconnu / signature absente"])}else{const r=await edVerify(pub,t.tx_hash,t.signature);if(r===null)nSigSkip++;else if(r)nSig++;else fail.push([bi,"signature de transaction invalide ("+t.signer_id+")"])}}
+  if(await merkle(txh)!==b.merkle_root)fail.push([bi,"racine de Merkle ≠ recalcul"]);else nMerk++;
+  if(bi>0||b.signature){const pub=reg[b.proposer];if(!pub)fail.push([bi,"proposeur inconnu"]);else{const r=await edVerify(pub,b.hash,b.signature);if(r===null)nSigSkip++;else if(r)nSig++;else fail.push([bi,"signature du proposeur invalide"])}}
+  nBlk++;if(k%40===0){setP(Math.round(100*k/total));await new Promise(r=>setTimeout(r,0))}}
+ const tot=BLOCKS.length;
+ add(nHash===tot?"PASS":"FAIL","Hash de chaque bloc recalculé (SHA-256)",nHash+" / "+tot);
+ add(nLink===tot?"PASS":"FAIL","Chaînage previous_hash (bloc 0 → dernier bloc)",nLink+" / "+tot+" liens, indices continus");
+ const tt=BLOCKS.reduce((a,x)=>a+x.b.transactions.length,0);
+ add(nTx===tt?"PASS":"FAIL","Hash de chaque transaction recalculé",nTx+" / "+tt);
+ add(nMerk===tot?"PASS":"FAIL","Racine de Merkle de chaque bloc recalculée",nMerk+" / "+tot);
+ if(EDOK===false)add("SKIP","Signatures Ed25519","non vérifiables : ce navigateur ne gère pas Ed25519 (utiliser Chrome/Edge ≥ 137, Firefox ≥ 129 ou le script Python verifier_blockchain.py)");
+ else add(fail.some(f=>/signature/.test(f[1]))?"FAIL":"PASS","Signatures Ed25519 (transactions + proposeurs)",nSig+" signatures valides");
+ // 4. segment live / parent / registres
+ const hd=LV[0],hb={};for(const k of Object.keys(hd))if(k!=="header_hash")hb[k]=hd[k];
+ add(await hashObj(hb)===hd.header_hash?"PASS":"FAIL","Segment live : en-tête intact",hd.header_hash.slice(0,16)+"…");
+ const nh=CH.blocks.length;
+ add(hd.parent.head_hash===CH.blocks[nh-1].hash&&N(hd.parent.height)===nh?"PASS":"FAIL","Segment live : rattaché à la tête de l'historique (bloc "+(nh-1)+")","");
+ const lastA=AN[AN.length-1].payload;
+ add(await hashObj(hd.registry)===lastA.registries.v2?"PASS":"FAIL","Registre de clés v2 = registre ancré","");
+ add(await hashObj(CH.registry)===AN[0].payload.registries.v1?"PASS":"FAIL","Registre de clés v1 = registre ancré","");
+ // 5. tête == dernière ancre
+ const head=BLOCKS[tot-1].b;
+ add(head.hash===lastA.head_hash&&tot===N(lastA.height)?"PASS":"FAIL","Tête recalculée = dernière ancre","bloc #"+N(head.index)+" · "+head.hash.slice(0,16)+"… · hauteur "+tot);
+ // 6. clé de sécurité épinglée (hors projet)
+ const pa=AN[N(PIN.anchor_seq)];const pok=pa&&pa.anchor_hash===PIN.anchor_hash;
+ add(pok?"PASS":"FAIL","Clé de sécurité (ancre épinglée) retrouvée dans le journal","ancre #"+N(PIN.anchor_seq)+" · "+PIN.anchor_hash.slice(0,16)+"…");
+ const pidx=N(PIN.height)-1;const pb=BLOCKS[pidx]&&BLOCKS[pidx].b;
+ add(pb&&pb.hash===PIN.head_hash?"PASS":"FAIL","Bloc épinglé (hauteur "+N(PIN.height)+") = tête annoncée",PIN.head_hash.slice(0,16)+"…");
+ add("WARN","Limite connue","Détecter n'est pas empêcher : sans copie de la clé de sécurité conservée hors du projet, un attaquant détenant toutes les clés pourrait réécrire tout le dossier.");
+ for(const f of fail){if(!firstBad||f[0]<firstBad[0])firstBad=f}
+ return {fail,firstBad,rows:rows.slice()}}
+function render(res){const nFail=res.rows.filter(r=>r[0]==="FAIL").length;const v=document.getElementById("verdict");
+ v.className="verdict "+(nFail||res.fail.length?"ko":"ok");
+ v.textContent=nFail||res.fail.length?"✗ CHAÎNE ALTÉRÉE — premier défaut au bloc #"+(res.firstBad?res.firstBad[0]:"?")+" : "+(res.firstBad?res.firstBad[1]:"voir ci-dessous"):"✓ CHAÎNE INTÈGRE — "+BLOCKS.length+" blocs vérifiés, tête #"+N(BLOCKS[BLOCKS.length-1].b.index);
+ document.getElementById("checks").innerHTML=res.rows.map(r=>`<tr><td style="width:64px"><span class="tag ${r[0]}">${r[0]}</span></td><td><b>${r[1]}</b><br><span class="note">${r[2]}</span></td></tr>`).join("")+
+  (res.fail.length?`<tr><td><span class="tag FAIL">FAIL</span></td><td><b>Défauts détectés (${res.fail.length})</b><br><span class="note">${res.fail.slice(0,12).map(f=>"bloc #"+f[0]+" : "+f[1]).join("<br>")}</span></td></tr>`:"")}
+async function run(){const g=document.getElementById("go"),p=document.getElementById("prog");g.disabled=true;p.style.display="block";
+ const res=await verifyAll(x=>p.value=x);p.style.display="none";render(res);g.disabled=false;document.getElementById("tamper").disabled=false}
+// ---------- falsification simulée (en mémoire uniquement)
+let undo=null;
+function tamper(){const k=Math.min(BLOCKS.length-1,Math.max(1,parseInt(prompt("Numéro du bloc à falsifier (1 à "+(BLOCKS.length-1)+")","500"))||500));
+ const b=BLOCKS[k].b;const t=b.transactions[0];undo={t,old:t.payload};t.payload=Object.assign({},t.payload,{__falsification_demo__:"ligne ajoutée par un attaquant"});
+ document.getElementById("tamperInfo").innerHTML="<span class='hl'>Falsification simulée en mémoire au bloc #"+k+"</span> (la copie embarquée n'est pas modifiée sur disque). Cliquez sur « Vérifier maintenant » : l'altération doit être détectée.";
+ document.getElementById("reset").disabled=false;document.getElementById("tamper").disabled=true;run()}
+function resetT(){if(undo){undo.t.payload=undo.old;undo=null}document.getElementById("tamperInfo").textContent="Falsification annulée.";document.getElementById("reset").disabled=true;document.getElementById("tamper").disabled=false;run()}
+// ---------- clé de sécurité saisie
+function pinCheck(){const v=document.getElementById("pinIn").value.trim().toLowerCase();const o=document.getElementById("pinOut");
+ if(!/^[0-9a-f]{64}$/.test(v)){o.textContent="Format attendu : 64 caractères hexadécimaux.";return}
+ const hit=BLOCKS.find(x=>x.b.hash===v);const an=AN.find(a=>a.anchor_hash===v||a.payload.head_hash===v);
+ if(hit)o.innerHTML="<span class='tag PASS'>PASS</span> Cette empreinte est celle du <b>bloc #"+N(hit.b.index)+"</b>"+(N(hit.b.index)===BLOCKS.length-1?" — c'est la <b>tête actuelle</b> de la chaîne.":" (bloc ancien : la chaîne a continué après lui).");
+ else if(an)o.innerHTML="<span class='tag PASS'>PASS</span> Cette empreinte correspond à l'<b>ancre #"+N(an.seq)+"</b> du journal.";
+ else o.innerHTML="<span class='tag FAIL'>FAIL</span> Aucun bloc ni aucune ancre ne porte cette empreinte : la chaîne présentée n'est PAS celle annoncée.";}
+// ---------- explorateur
+function showBlock(i){const o=document.getElementById("bout");const x=BLOCKS[i];if(!x){o.textContent="Bloc inexistant (0 à "+(BLOCKS.length-1)+").";return}const b=x.b;
+ const kinds=[...new Set(b.transactions.map(t=>t.tx_type))].join(", ")||"(genèse)";
+ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ o.innerHTML=`<table><tr><td>Bloc</td><td><b>#${N(b.index)}</b> — segment ${x.seg==="HIST"?"historique (clés v1)":"live (clés v2)"} — provenance : ${esc((b.metadata&&b.metadata.run_kind)||"REPLAY_HISTORIQUE")}${b.transactions.length===1&&b.transactions[0].tx_type==="DAILY_RUN"&&b.metadata.experiment_id==="daily_run"?" <span class=\"note\">(bloc d'ancrage DAILY_RUN : trace une exécution / un export de clé de sécurité, sans décision de trading)</span>":""}</td></tr>
+ <tr><td>Hash</td><td class="mono">${b.hash}</td></tr><tr><td>Hash précédent</td><td class="mono">${b.previous_hash}</td></tr><tr><td>Racine de Merkle</td><td class="mono">${b.merkle_root}</td></tr>
+ <tr><td>Transactions</td><td>${b.transactions.length} — ${esc(kinds)}</td></tr><tr><td>Proposeur</td><td>${esc(b.proposer||"—")}</td></tr></table>
+ <details><summary class="note" style="cursor:pointer;margin-top:8px">Voir le contenu des transactions</summary><pre>${esc(JSON.stringify(b.transactions.map(t=>({type:t.tx_type,date:t.event_date,signataire:t.signer_id,tx_hash:t.tx_hash,payload:JSON.parse(canon(t.payload))})),null,1))}</pre></details>`}
+// ---------- démarrage
+(async()=>{try{await load();kpis();
+ document.getElementById("go").onclick=run;document.getElementById("tamper").onclick=tamper;document.getElementById("reset").onclick=resetT;
+ document.getElementById("pinGo").onclick=pinCheck;document.getElementById("bgo").onclick=()=>showBlock(parseInt(document.getElementById("bi").value));
+ document.getElementById("blast").onclick=()=>{document.getElementById("bi").value=BLOCKS.length-1;showBlock(BLOCKS.length-1)};showBlock(BLOCKS.length-1);document.getElementById("bi").value=BLOCKS.length-1;
+ }catch(e){document.getElementById("verdict").className="verdict ko";document.getElementById("verdict").textContent="Erreur de chargement : "+e.message}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "criterion": "mean validation MSE over final seeds",
+  "test_consulted": false,
+  "models": {
+    "lstm": {
+      "winner": "single:regularization/head_dropout_0.4",
+      "spec": {
+        "optimizer": "adam",
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "momentum": 0.9,
+        "batch_size": 32,
+        "loss": "mse",
+        "scheduler": null,
+        "norm": null,
+        "head_dropout": 0.4,
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dropout": 0.0,
+        "lookback": 30,
+        "clip": 1.0
+      },
+      "chosen_factors_combined": [
+        [
+          "regularization",
+          "head_dropout_0.4",
+          5.012934456855001e-05
+        ]
+      ],
+      "val_mse_mean_std": {
+        "base": [
+          0.00036984995386659937,
+          2.52274633341262e-05
+        ],
+        "single:regularization/head_dropout_0.4": [
+          0.0003252111194347403,
+          2.5459859456792586e-06
+        ]
+      },
+      "primary_checkpoint_seed": 43,
+      "seed_checkpoints": {
+        "42": "models/stage4/lstm/candidates/single_regularization_head_dropout_0.4_seed42.pt",
+        "43": "models/stage4/lstm/candidates/single_regularization_head_dropout_0.4_seed43.pt",
+        "44": "models/stage4/lstm/candidates/single_regularization_head_dropout_0.4_seed44.pt"
+      }
+    },
+    "gru": {
+      "winner": "single:regularization/adam_l2_1e-3",
+      "spec": {
+        "optimizer": "adam",
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "momentum": 0.9,
+        "batch_size": 32,
+        "loss": "mse",
+        "scheduler": null,
+        "norm": null,
+        "head_dropout": 0.0,
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dropout": 0.0,
+        "lookback": 30,
+        "clip": 1.0
+      },
+      "chosen_factors_combined": [
+        [
+          "optimizer",
+          "sgd",
+          3.2445231212150044e-05
+        ],
+        [
+          "regularization",
+          "adam_l2_1e-3",
+          4.6621400006099966e-05
+        ]
+      ],
+      "val_mse_mean_std": {
+        "base": [
+          0.0003788122586661675,
+          1.771719832112436e-05
+        ],
+        "combined": [
+          0.0003274786330586493,
+          3.1513897866283753e-07
+        ],
+        "single:regularization/adam_l2_1e-3": [
+          0.00032392790610393093,
+          9.57523752454564e-08
+        ]
+      },
+      "primary_checkpoint_seed": 44,
+      "seed_checkpoints": {
+        "42": "models/stage4/gru/candidates/single_regularization_adam_l2_1e-3_seed42.pt",
+        "43": "models/stage4/gru/candidates/single_regularization_adam_l2_1e-3_seed43.pt",
+        "44": "models/stage4/gru/candidates/single_regularization_adam_l2_1e-3_seed44.pt"
+      }
+    }
+  }
+}

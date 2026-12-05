@@ -1,0 +1,33 @@
+{
+  "n_forecasts": 976,
+  "n_invalid": 0,
+  "pred_mean": 0.0010391984980513947,
+  "pred_std": 0.0010266746702208788,
+  "pred_min": -0.00365479391378661,
+  "pred_max": 0.005131198248515527,
+  "realized_std": 0.016532742436497744,
+  "pearson_ic": 0.03222702724610717,
+  "spearman_ic": 0.010943285151374778,
+  "directional_accuracy": 0.537590113285273,
+  "share_pred_positive": 0.8831967213114754,
+  "share_realized_positive": 0.5307377049180327,
+  "mse_model": 0.0002730305566482521,
+  "mse_zero_baseline": 0.00027386421412239735,
+  "mse_train_mean_baseline": 0.0002738971093341163,
+  "oos_r2_vs_zero": 0.003044054064590851,
+  "oos_r2_vs_train_mean": 0.0031637890884316233,
+  "buy_signal": {
+    "n": 39,
+    "mean_realized": 0.002762347318313143,
+    "hit_rate_up": 0.48717948717948717
+  },
+  "sell_signal": {
+    "n": 1,
+    "mean_realized": -0.0102500188407819,
+    "hit_rate_up": 0.0
+  },
+  "no_buy_signal_mean_realized": 0.0008240429612899912,
+  "buy_vs_rest_welch_t": 0.4621659754513837,
+  "buy_vs_rest_welch_p": 0.6465163832461032,
+  "threshold": 0.0030000007500002685
+}

@@ -1,0 +1,25 @@
+{
+  "hash": "38521031a6047dfdbdef5fc32505f54b69e5a57c38e084927c6592359f37930d",
+  "name": "demo_theta0_auto",
+  "model_kind": "gru",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mode": "AUTO",
+  "period": "test",
+  "trading": {
+    "capital": 100000.0,
+    "fee_rate": 0.001,
+    "slippage_rate": 0.0005,
+    "max_exposure_fraction": 0.5,
+    "max_order_value": 20000.0,
+    "min_order_value": 100.0,
+    "order_fraction": 0.1,
+    "signal_threshold": 0.0,
+    "max_seed_disagreement": null,
+    "effective_threshold": 0.0
+  },
+  "description": "M\u00c9CANIQUE : \u03b8=0, non optimis\u00e9"
+}

@@ -1,0 +1,19 @@
+# Étape 07 — configuration de la blockchain permissionnée DeepTradeSim. AUCUN secret ici : uniquement des paramètres et des clés PUBLIQUES (voir outputs/blockchain/registry.json).
+network_id: deeptradesim-permissioned
+mode: local            # local = mono-autorité, quorum 0 (intégrité + authenticité, PAS de consensus) | network = nœuds PoA + quorum (simulation / multi-processus)
+authority: authority1  # autorité du mode local
+network:
+  nodes: [node1, node2, node3]
+  quorum: 2            # 2/3 : tolère 1 nœud en panne (crash). Tolérance byzantine : n=4, quorum=3 (non utilisé par défaut)
+  consensus: PoA round-robin + quorum de signatures Ed25519
+block:
+  max_tx_per_block: 500
+  seal: par fin de cycle (EXECUTION_RESULT) ou tous les 200 événements
+keys:
+  directory: keys/                      # ignoré par git (.gitignore) ; NON livré dans l'archive
+  env_pattern: DTS_KEY_<ID_MAJUSCULES>  # graine Ed25519 base64 ; prioritaire sur le fichier
+degraded_mode:
+  queue_file: outputs/blockchain/pending_queue.jsonl   # file locale si le scellement/réseau échoue ; flush() rejoue
+onchain:
+  contract: contracts/AuditRegistry.sol
+  backend: in_memory_evm                # testnet : non déployé (voir README)

@@ -1,0 +1,327 @@
+{
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+ "model_version_gru": "1aa04144da64b18f728571124d27bdc3",
+ "migration": {
+  "legacy_blocks": 3908,
+  "legacy_valid": true,
+  "transactions": 4892,
+  "blocks": 981,
+  "seconds": 2.3573315319999892,
+  "anchor_tx": "a7d6246bd090c38d1e58dbe1681a8fa0617ab89f359377435c31d7e71ce9f724"
+ },
+ "migration_check": {
+  "legacy_chain_valid": true,
+  "events_matched": 3907,
+  "mismatches": [],
+  "missing": [],
+  "complete": true
+ },
+ "registered_files": {
+  "performance_metrics": "fc6149e959193692d3b7d7c0885596300cebb19763a76559fd595fe869cdcbdc",
+  "equity_curve": "27ab1dfb5643ee6a8bbfdcf424da28e971f64861ec50112ea1652ec3f52da7fd",
+  "trades": "e2483d3d2e1a7114dc2bbeb3daf81ceef11d48c2a2230c36a37cc11da8b0c0f3",
+  "decisions": "2a67c69e437347faf0806b81e9b613d87eaefa0774879601732e411f296ebbe4",
+  "benchmark_comparison": "c9728ef22fb12367f4d4667227852de9fde227ac96e27742b068c9bb385f9ba7",
+  "risk_profile": "9132ba433d39c950868287a4b2cb09e258f46fdc864899a573c96ff3cae58eb4",
+  "backtesting_report": "a022085e5905bdb372c523e7b94d9f799d103d8e85fe5c47d234bb103e2f7dc8",
+  "backtesting_config": "5b77da3e21c4a07602d4c7440a7db15d08e7324ce63521a75fcea13539200f2f",
+  "strategy_config": "084155dfac1721292af71d495be473021bc56328ad0f60b138eef58317ca3f8d",
+  "stage5_ledger_base_auto": "9c51a0404b82d1d41b9258c8108676dd10a97a1ee4d8467e08954b3c5dd70f75",
+  "stage5_ledger_demo_theta0_auto": "00caaab88bf5d09aba88126073f0223d88c91de348c98bb13c11bd6d42586b5c",
+  "stage5_ledger_demo_theta0_human": "9559862252b3e3d4ab9230673203dfc6d86a3307eeb95458acc3c1552270e300",
+  "stage5_ledger_demo_tight_limits": "8f6373ceeb46c4fdaa7a4b7f5d310d8e666a12dcf4cfbf74ec35d357834e94b6",
+  "stage5_metrics_base_auto": "2fab9336228491e2c545e30d2c2c746fb33073a915b0b1dff53adbe05354c788",
+  "stage5_metrics_demo_theta0_auto": "f83101fe8594b0817e5e37d139d9dee32485d749b2244cda8432fb6564582d5e",
+  "stage5_metrics_demo_theta0_human": "04cbfc981ecc8a271cf7e2d11cd4b025a4c578a6688e3030f58c5ad166816303",
+  "stage5_metrics_demo_tight_limits": "f1b9cc4bd7971444f989876abb6b75581ce36f06d34f4582e904baa202680462"
+ },
+ "other_ledgers_valid": {
+  "base_auto": true,
+  "demo_theta0_auto": true,
+  "demo_theta0_human": true,
+  "demo_tight_limits": true
+ },
+ "verification": {
+  "ok": true,
+  "n_blocks": 983,
+  "first_bad_block": null,
+  "issues": []
+ },
+ "report_verification": {
+  "outputs/backtesting/performance_metrics.csv": "MATCH",
+  "reports/06_backtesting_report.md": "MATCH",
+  "config/trading.yaml": "MATCH"
+ },
+ "live_replay": {
+  "final_value": 164447.90697063127,
+  "stage5_final_value": 164447.90697063127,
+  "identical_to_stage5": true,
+  "legacy_ledger_ok": true,
+  "blockchain_ok": true,
+  "blocks": 979,
+  "transactions": 4890,
+  "errors": [],
+  "seconds": 3.688318091000042,
+  "legacy_events_live": 3907,
+  "legacy_events_stage5_file": 3908,
+  "verify_migration_live": true
+ },
+ "tamper": [
+  {
+   "scenario": "Modifier l'en-t\u00eate d'un bloc (m\u00e9tadonn\u00e9e)",
+   "detected": true,
+   "codes": "BAD_HASH",
+   "first_bad_block": 491
+  },
+  {
+   "scenario": "Modifier le payload d'une transaction",
+   "detected": true,
+   "codes": "BAD_MERKLE_ROOT, BAD_TX_SIGNATURE",
+   "first_bad_block": 491
+  },
+  {
+   "scenario": "Modifier le prix d'ex\u00e9cution d'un fill",
+   "detected": true,
+   "codes": "BAD_MERKLE_ROOT, BAD_TX_SIGNATURE",
+   "first_bad_block": 53
+  },
+  {
+   "scenario": "Modifier + recalculer Merkle et hash du bloc",
+   "detected": true,
+   "codes": "BAD_BLOCK_SIGNATURE, BAD_PREV_HASH, BAD_TX_SIGNATURE",
+   "first_bad_block": 491
+  },
+  {
+   "scenario": "Remplacer une signature de transaction",
+   "detected": true,
+   "codes": "BAD_TX_SIGNATURE",
+   "first_bad_block": 491
+  },
+  {
+   "scenario": "Falsifier previous_hash",
+   "detected": true,
+   "codes": "BAD_HASH, BAD_PREV_HASH",
+   "first_bad_block": 491
+  },
+  {
+   "scenario": "Falsifier merkle_root",
+   "detected": true,
+   "codes": "BAD_HASH, BAD_MERKLE_ROOT",
+   "first_bad_block": 491
+  },
+  {
+   "scenario": "Supprimer un bloc",
+   "detected": true,
+   "codes": "BAD_INDEX, BAD_PREV_HASH",
+   "first_bad_block": 492
+  },
+  {
+   "scenario": "R\u00e9ordonner deux blocs",
+   "detected": true,
+   "codes": "BAD_INDEX, BAD_PREV_HASH",
+   "first_bad_block": 491
+  },
+  {
+   "scenario": "Changer le signataire d'une tx (politique)",
+   "detected": true,
+   "codes": "BAD_MERKLE_ROOT, BAD_TX_SIGNATURE, UNAUTHORIZED_SIGNER",
+   "first_bad_block": 491
+  },
+  {
+   "scenario": "R\u00e9\u00e9criture + substitution de la cl\u00e9 publique",
+   "detected": true,
+   "codes": "registre \u00e9pingl\u00e9 : cl\u00e9 substitu\u00e9e",
+   "first_bad_block": null
+  }
+ ],
+ "legacy_rewrite_attack": {
+  "naive_edit_detected_by_hash_chain": true,
+  "full_rehash_detected_by_hash_chain": false,
+  "head_changed": true
+ },
+ "benchmarks": {
+  "legacy": {
+   "events": 3907,
+   "build_s": 0.20419121699995912,
+   "verify_s": 0.04031375099998513,
+   "file_bytes": 2328004
+  },
+  "blockchain": {
+   "blocks": 983,
+   "transactions": 4913,
+   "build_incl_sign_s": 2.3573315319999892,
+   "full_verify_s": 0.900859142999991,
+   "file_bytes": 4194566,
+   "avg_block_bytes": 4268.840122199593,
+   "max_block_bytes": 6957,
+   "avg_tx_per_block": 5.0030549898167,
+   "max_tx_per_block": 11,
+   "sig_verify_us_per_tx": 136.2186945000019,
+   "sign_us": 35.067560500010586,
+   "block_create_ms_mean": 0.11250148370707268,
+   "search_s": 0.0007373523999945064
+  },
+  "storage_overhead_x": 1.801786423047383
+ },
+ "network_simulation": {
+  "mode": "SIMULATION multi-n\u0153uds (1 processus Python)",
+  "nodes": 3,
+  "quorum": 2,
+  "blocks_finalized": 980,
+  "transactions": 4891,
+  "consistent": true,
+  "all_chains_valid": true,
+  "heads": {
+   "node1": [
+    981,
+    "47bf2e0fb0e8",
+    true
+   ],
+   "node2": [
+    981,
+    "47bf2e0fb0e8",
+    true
+   ],
+   "node3": [
+    981,
+    "47bf2e0fb0e8",
+    true
+   ]
+  },
+  "divergences": [],
+  "node3_blocks_missed": 151,
+  "node3_blocks_synced": 151,
+  "node3_sync_seconds": 0.2137223889999973,
+  "round_ms_mean": 7.627815605102527,
+  "round_ms_p95": 12.063291000004028,
+  "total_seconds": 11.820084758999997,
+  "client_queue_after": 0,
+  "errors": []
+ },
+ "network_processes": {
+  "mode": "MULTI-PROCESSUS localhost (3 processus Python, HTTP/JSON, 127.0.0.1)",
+  "pids": {
+   "node1": 909,
+   "node2": 910,
+   "node3": 911
+  },
+  "log": [
+   [
+    "round propos\u00e9 par node2",
+    {
+     "block": 1,
+     "hash": "4301c58c01cf1ecec0501e937f067f317423c4334daaed4b91e97e117a876db6",
+     "votes": 3
+    }
+   ],
+   [
+    "statuts",
+    {
+     "node1": {
+      "node": "node1",
+      "height": 2,
+      "head": "4301c58c01cf1ecec0501e937f067f317423c4334daaed4b91e97e117a876db6",
+      "mempool": 0,
+      "valid": true
+     },
+     "node2": {
+      "node": "node2",
+      "height": 2,
+      "head": "4301c58c01cf1ecec0501e937f067f317423c4334daaed4b91e97e117a876db6",
+      "mempool": 0,
+      "valid": true
+     },
+     "node3": {
+      "node": "node3",
+      "height": 2,
+      "head": "4301c58c01cf1ecec0501e937f067f317423c4334daaed4b91e97e117a876db6",
+      "mempool": 0,
+      "valid": true
+     }
+    }
+   ],
+   [
+    "node3 tu\u00e9 ; node1 propose (round 1)",
+    {
+     "block": 2,
+     "hash": "9c1f69d7b8881c03de27975ef47c617760eead5d800d4e1b707a26690b3109b8",
+     "votes": 2
+    }
+   ],
+   [
+    "node3 red\u00e9marr\u00e9 ; node1 propose",
+    {
+     "block": 3,
+     "hash": "09b524810aeee39e5dbece29c09bf38fe8e9299d7c61ebfce94f0fe445d624b1",
+     "votes": 2
+    }
+   ],
+   [
+    "statuts finaux",
+    {
+     "node1": {
+      "node": "node1",
+      "height": 4,
+      "head": "09b524810aeee39e5dbece29c09bf38fe8e9299d7c61ebfce94f0fe445d624b1",
+      "mempool": 0,
+      "valid": true
+     },
+     "node2": {
+      "node": "node2",
+      "height": 4,
+      "head": "09b524810aeee39e5dbece29c09bf38fe8e9299d7c61ebfce94f0fe445d624b1",
+      "mempool": 0,
+      "valid": true
+     },
+     "node3": {
+      "node": "node3",
+      "height": 4,
+      "head": "09b524810aeee39e5dbece29c09bf38fe8e9299d7c61ebfce94f0fe445d624b1",
+      "mempool": 0,
+      "valid": true
+     }
+    }
+   ]
+  ],
+  "consistent": true,
+  "all_valid": true,
+  "final_height": {
+   "node1": 4,
+   "node2": 4,
+   "node3": 4
+  }
+ },
+ "onchain": {
+  "available": true,
+  "backend": "EVM en m\u00e9moire (eth-tester + py-evm), bytecode compil\u00e9 par solc 0.8.26 \u2014 PAS un testnet/mainnet public ; aucune transaction r\u00e9elle",
+  "contract": "contracts/AuditRegistry.sol",
+  "registered_hashes": 4,
+  "verified": {
+   "performance_metrics": true,
+   "equity_curve": true,
+   "backtesting_report": true,
+   "strategy_config": true
+  },
+  "anchored_height": 983,
+  "anchored_head": "cbde9fe2959b56766b0844f3fa7610fca0518f89f7ed9f825bc0a69eca9b4ab9",
+  "unknown_hash_exists": false
+ },
+ "audit_proofs": {
+  "n": 23,
+  "all_valid_independent": true
+ },
+ "tx_counts": {
+  "EXPERIMENT_STARTED": 3,
+  "PREDICTION": 976,
+  "STRATEGY_DECISION": 976,
+  "RISK_EVALUATION": 976,
+  "ORDER_EXECUTED": 976,
+  "PORTFOLIO_UPDATE": 976,
+  "EXPERIMENT_FINISHED": 4,
+  "ORDER_SUBMITTED": 8,
+  "LEGACY_MIGRATION": 1,
+  "REPORT_HASH": 17
+ },
+ "total_seconds": 52.61681604385376
+}

@@ -1,0 +1,53 @@
+# Paramètres centralisés de l'étape 02 (preprocessing). Chemins relatifs à la racine du projet.
+paths:
+  raw_csv: data/raw/CSCO_dataset.csv
+  processed_dir: data/processed
+  figures_dir: reports/figures
+
+raw_data:
+  # Valeurs annoncées par l'étape 01 : revalidées à chaque exécution (hash = bloquant, le reste = avertissement).
+  expected_sha256: d379e8a1b5c163a7a48b6e40748fabd8580f68373fbda2b28f5bf114027bcc17
+  expected_rows: 6536
+  expected_first_date: "2000-10-02"
+  expected_last_date: "2026-09-29"
+  expected_columns: [Date, Adj Close, Close, High, Low, Open, Volume]
+  audit_volume_anomaly_dates: ["2008-09-19", "2001-03-21", "2001-01-10", "2001-03-16"]
+
+# Chronologie : décision à la clôture de t, entrée à l'Open de t+1, sortie à l'Open de t+2 (séances observées).
+target:
+  choice: raw            # raw = log(Open[t+2]/Open[t+1]) | adjusted = même chose sur AdjOpen = Open*AdjClose/Close
+  entry_offset_sessions: 1   # information : valeurs figées par la convention (non modifiables sans refaire les tests)
+  exit_offset_sessions: 2
+
+features:
+  lag_windows: [1, 2, 3, 5]          # lags de return_cc_1
+  sma_windows: [5, 10, 20]           # ratios SMA_k / Close - 1
+  volatility_windows: [5, 10, 20]    # écart-type glissant de return_cc_1
+  rsi_window: 14
+  volume_ratio_window: 20            # Volume / moyenne glissante (incluant t)
+  volume_anomaly:
+    window: 21                       # médiane des 21 séances PRÉCÉDENTES (shift(1))
+    threshold: 0.1                   # anomalie si Volume < 0.1 x médiane
+  include_volume_anomaly_flag: false # le flag reste une colonne de qualité, pas une feature, par défaut
+  exclude: []                        # noms de features à retirer (redondance / instabilité)
+
+split:
+  method: chronological_by_target_date
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  embargo_sessions: 1                # lignes marquées split="embargo" au début de Validation et de Test (1 = minimum vérifié sur les dates réelles)
+
+scaling:
+  method: robust                     # robust (médiane/IQR, retenu : kurtosis ~11) | standard
+  prefix: scaled_
+
+outputs:
+  unscaled: features_targets_unscaled.csv
+  train: train_scaled.csv
+  validation: validation_scaled.csv
+  test: test_scaled.csv
+  feature_columns: feature_columns.json
+  metadata: preprocessing_metadata.json
+  scaler: scaler.joblib
+  scaled_all: features_scaled_all.csv   # historique complet scalé (embargo inclus) pour les fenêtres de l'étape 03

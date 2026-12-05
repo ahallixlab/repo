@@ -1,0 +1,26 @@
+# Étape 08 — Robustesse statistique et analyse de puissance (AJOUT : n'altère aucune étape 1-7).
+# Réutilise UNIQUEMENT des sorties existantes (prévisions Test déjà produites). Aucun modèle n'est ré-entraîné,
+# aucun paramètre des étapes 3-7 n'est modifié, aucune sélection n'est faite sur le Test.
+paths:
+  outputs_dir: outputs/robustness
+  test_scaled: data/processed/test_scaled.csv
+  train_scaled: data/processed/train_scaled.csv
+  validation_scaled: data/processed/validation_scaled.csv
+  stage3_predictions: outputs/training/predictions.csv
+  system_decisions: outputs/backtesting/decisions.csv      # prévisions GRU (moyenne de 3 graines) réellement utilisées au backtest
+  equity_curve: outputs/backtesting/equity_curve.csv
+
+statistics:
+  alpha: 0.05
+  power: 0.80
+  newey_west_lag: 1              # autocorrélation éventuelle des pertes (cibles non chevauchantes : horizon 1)
+  bootstrap_samples: 2000
+  bootstrap_block: 20            # même taille de bloc que l'étape 6
+  bootstrap_seed: 20260801
+  periods_per_year: 252
+
+baselines_extra:
+  ridge_alphas: [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000]   # choisi sur la VALIDATION uniquement, jamais sur le Test
+
+power:
+  improvements_pct: [0.5, 1.0, 2.0, 5.0]   # amélioration relative du MSE que l'on voudrait pouvoir détecter

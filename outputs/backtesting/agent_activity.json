@@ -1,0 +1,29 @@
+{
+  "decisions": {
+    "HOLD": 936,
+    "BUY": 39,
+    "SELL": 1
+  },
+  "risk_status": {
+    "APPROVED": 943,
+    "REJECTED": 32,
+    "MODIFIED": 1
+  },
+  "risk_reasons": {
+    "HOLD : aucun ordre": 936,
+    "PLAFOND_EXPOSITION_MAX": 33,
+    "MONTANT_SOUS_MINIMUM": 32,
+    "tous les contr\u00f4les r\u00e9ussis": 6,
+    "SELL 213 actions en 1 ordre(s)": 1,
+    "r\u00e9duit de 217 \u00e0 32": 1
+  },
+  "exec_status": {
+    "NOT_EXECUTED": 968,
+    "EXECUTED": 8
+  },
+  "exec_reasons": {
+    "HOLD": 936,
+    "RISK_REJECTED": 32
+  },
+  "cycle_errors": 0
+}

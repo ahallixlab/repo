@@ -1,0 +1,22 @@
+{
+  "experiment": "demo_theta0_human",
+  "mode": "HUMAN_APPROVAL",
+  "model": "gru",
+  "threshold": 0.0,
+  "cycles": 976,
+  "final_value": 144509.87991180655,
+  "return": 0.4450987991180655,
+  "max_drawdown": -0.11861420298126579,
+  "n_orders_executed": 397,
+  "n_buy": 862,
+  "n_sell": 87,
+  "n_hold": 27,
+  "n_risk_rejected": 333,
+  "n_risk_modified": 152,
+  "n_human_rejected": 308,
+  "n_exec_failed": 9,
+  "fees_paid": 4808.363756097963,
+  "max_exposure": 0.5237846639056895,
+  "ledger_ok": true,
+  "ledger_blocks": 5139
+}

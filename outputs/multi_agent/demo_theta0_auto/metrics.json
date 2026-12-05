@@ -1,0 +1,22 @@
+{
+  "experiment": "demo_theta0_auto",
+  "mode": "AUTO",
+  "model": "gru",
+  "threshold": 0.0,
+  "cycles": 976,
+  "final_value": 131071.58460264464,
+  "return": 0.3107158460264463,
+  "max_drawdown": -0.10831679883058642,
+  "n_orders_executed": 637,
+  "n_buy": 862,
+  "n_sell": 85,
+  "n_hold": 29,
+  "n_risk_rejected": 418,
+  "n_risk_modified": 135,
+  "n_human_rejected": 0,
+  "n_exec_failed": 26,
+  "fees_paid": 7072.915903704576,
+  "max_exposure": 0.5246308717480859,
+  "ledger_ok": true,
+  "ledger_blocks": 3907
+}

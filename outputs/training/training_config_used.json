@@ -1,0 +1,35 @@
+{
+  "paths": {
+    "processed_dir": "data/processed",
+    "models_dir": "models",
+    "outputs_dir": "outputs/training"
+  },
+  "seed": 42,
+  "device": "auto",
+  "data": {
+    "lookback_window": 30,
+    "target_column": "target"
+  },
+  "training": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "max_epochs": 100,
+    "patience": 10,
+    "min_delta": 0.0,
+    "gradient_clip_norm": 1.0,
+    "shuffle_train": false
+  },
+  "models": {
+    "lstm": {
+      "hidden_size": 32,
+      "num_layers": 1,
+      "dropout": 0.0
+    },
+    "gru": {
+      "hidden_size": 32,
+      "num_layers": 1,
+      "dropout": 0.0
+    }
+  }
+}

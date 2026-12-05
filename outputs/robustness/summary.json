@@ -1,0 +1,45 @@
+{
+  "n_test": 976,
+  "ridge_alpha_selected_on_validation": 100000.0,
+  "ridge_validation_mse": {
+    "1": 0.0003320902054539893,
+    "10": 0.0003305648263279517,
+    "100": 0.00032957147963137744,
+    "1000": 0.00032799024356624926,
+    "10000": 0.0003246871301047649,
+    "100000": 0.00032383041927158977,
+    "1000000": 0.00032393143715527884,
+    "10000000": 0.00032395265882031635
+  },
+  "alpha": 0.05,
+  "power": 0.8,
+  "mde_pct_test_976_gaussian": 3.167966991747937,
+  "mde_pct_test_976_empirical_gru": 1.7365261386889337,
+  "directional_gru_system": {
+    "n": 971,
+    "hits": 522,
+    "accuracy": 0.537590113285273,
+    "ci_low": 0.5056412409038296,
+    "ci_high": 0.5693103940768375,
+    "p_vs_50pct": 0.020807907598131295,
+    "always_up_accuracy": 0.533470648815654,
+    "p_vs_always_up": 0.8218803328436788,
+    "share_pred_up": 0.88259526261586
+  },
+  "ic_gru_system": {
+    "pearson": 0.032227027246107945,
+    "pearson_p": 0.31452355125872156,
+    "spearman": 0.010943285151374778,
+    "spearman_p": 0.7327638872206618
+  },
+  "sharpe": {
+    "sharpe_annual": 0.9580153199869502,
+    "se_annual": 0.5085930616245649,
+    "ci_low": -0.03880876358415717,
+    "ci_high": 1.9548394035580574,
+    "n_obs": 976,
+    "years_observed": 3.873015873015873,
+    "years_needed_for_significance": 4.1931597941248855
+  },
+  "note": "Le Test a déjà été consulté : ces résultats décrivent la détectabilité, ils ne sélectionnent aucun modèle."
+}

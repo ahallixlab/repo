@@ -1,0 +1,5 @@
+split,n,first_decision,last_decision,usage
+train,4560,2000-10-30,2018-12-14,Ajustement des poids (étapes 3-4)
+validation,976,2018-12-18,2022-11-01,Early stopping + sélection des hyperparamètres (étapes 3-4)
+test,976,2022-11-03,2026-09-25,"Évalué aux étapes 3-4, rejoué à l'étape 5 : DÉJÀ CONSULTÉ"
+embargo,2,2018-12-17,2022-11-02,Exclu (séparation temporelle)

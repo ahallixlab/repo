@@ -1,0 +1,1355 @@
+{
+ "chain_height": 983,
+ "chain_verification": {
+  "first_bad_block": null,
+  "issues": [],
+  "n_blocks": 983,
+  "ok": true
+ },
+ "format": "deeptradesim-audit-proofs/1",
+ "genesis_hash": "9a7f6d37845eed5ba6a447e5c47f2152d7a7ac8e5235ca758330cf882ca7804d",
+ "head_hash": "cbde9fe2959b56766b0844f3fa7610fca0518f89f7ed9f825bc0a69eca9b4ab9",
+ "network_id": "deeptradesim-permissioned",
+ "proofs": [
+  {
+   "block_hash": "a507acbba30b6333e57500d0abac978751e56ca9bab121c189c2f101f1fc7635",
+   "block_header": {
+    "index": 53,
+    "merkle_root": "3daf626a48f7cc9a9c173a53dc5e0f160f8677948730041564b3d76cd45ba02b",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 6
+    },
+    "previous_hash": "92d75fdeee2738c4a79ee251baaf78bb9d064998230a44d93c459acae835d81d",
+    "timestamp": 1794849598.909468,
+    "version": 1
+   },
+   "block_index": 53,
+   "block_signature": "35ef3af4ffcf7bce0e9924450889c9bc7227aa47db3f7736aed4bd92bf764178316c4b738266fdb01d270bb5fe7c3a450b968efc0216527df49b289fa27dff0f",
+   "merkle_proof": [
+    {
+     "hash": "17665a964f8c73af2d1772036d72be995ce2409717b136cca5e0a92f3c7a0a70",
+     "side": "right"
+    },
+    {
+     "hash": "c6d37e847d1add7cb7b2cc98a6eae32aa75c19129780df33654f2f7ccd310875",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "3daf626a48f7cc9a9c173a53dc5e0f160f8677948730041564b3d76cd45ba02b",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849598.9089704,
+    "cycle_id": "2023-01-18",
+    "event_date": "2023-01-18",
+    "nonce": 257,
+    "payload": {
+     "experiment_id": "base_auto",
+     "fills": [
+      {
+       "fee": 10.00535034,
+       "price": 46.97347576,
+       "shares": 213,
+       "side": "BUY",
+       "slippage_cost": 5.00017508
+      }
+     ],
+     "legacy_hash": "efa6d843d10d98d3a3630a68073494a79602447f44440fc862fbf9c2733c94c9",
+     "legacy_index": 206,
+     "migrated": true,
+     "payload_hash": "33595348edcb04737a698ed6e76ddecb3d3dbc67b9652d952c1fcca688953e83",
+     "reason": "ex\u00e9cut\u00e9",
+     "status": "EXECUTED",
+     "total_fees": 10.00535034,
+     "total_shares": 213,
+     "total_slippage_cost": 5.00017508
+    },
+    "signature": "06478f071acefb699cde7c395ceaff6d52414ab759a35a01fa0f7c0acedc1131f701a0977f696a4e80e00ec646993433f60b40bf0a73e2c1de2a63ffbce5480e",
+    "signer_id": "migration",
+    "tx_hash": "3e025de779e3a5c4aac097102340c92a19e8a0539c7627384ac1a75150f2d90b",
+    "tx_type": "ORDER_EXECUTED"
+   }
+  },
+  {
+   "block_hash": "f067bd20e5693eb5e7a959f25f2ecccf8a5fd342947eab02cea17bdee83fa7c0",
+   "block_header": {
+    "index": 263,
+    "merkle_root": "f4368e0f1b7dee761658da238fa4f6cbfe8cd6b455699809eede9b8c496245cc",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 6
+    },
+    "previous_hash": "7ec3d342d100d1b8ccd4db515656ca0121f64692220fc60a2a34ed1cd2ad4f05",
+    "timestamp": 1794849599.413205,
+    "version": 1
+   },
+   "block_index": 263,
+   "block_signature": "19f08fe9c6027b2492c240bcdf9d19c94181c751b269b7b712654aff01f799cd4f258f19b875e1b0e3298f63ffe84d5742ab900caf7d75598459a8251c427201",
+   "merkle_proof": [
+    {
+     "hash": "71db02d69aa9eeb82e617f235601c96b84f9d96985a542eff624205dc360403f",
+     "side": "right"
+    },
+    {
+     "hash": "2e85bdfcd4ce77a40b162cf4d8c1f0c2c55f7762725a7e72f9e1bd169527f102",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "f4368e0f1b7dee761658da238fa4f6cbfe8cd6b455699809eede9b8c496245cc",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849599.4127324,
+    "cycle_id": "2023-11-16",
+    "event_date": "2023-11-16",
+    "nonce": 1308,
+    "payload": {
+     "experiment_id": "base_auto",
+     "fills": [
+      {
+       "fee": 10.22953251,
+       "price": 48.02597424,
+       "shares": 213,
+       "side": "SELL",
+       "slippage_cost": 5.11732492
+      }
+     ],
+     "legacy_hash": "895a052336e584c665711729739d8c946b146c04029f1a8f9ed8fd7e30442d67",
+     "legacy_index": 1046,
+     "migrated": true,
+     "payload_hash": "80a808bb5915434859bd2e0a53c561c99fb070ff6e4283b3054c9bc9e0842e94",
+     "reason": "ex\u00e9cut\u00e9",
+     "status": "EXECUTED",
+     "total_fees": 10.22953251,
+     "total_shares": 213,
+     "total_slippage_cost": 5.11732492
+    },
+    "signature": "448e5cab7857becbf896d4268caf32c4de4488901c8b8933fbed07d26bc65f952c6682bc6b77a2a918b7f6cc9ea68d4afa47fcc7750592f55adf2f440690ce04",
+    "signer_id": "migration",
+    "tx_hash": "932b392952ff204322c8679e365bd0ecdc6eb867aafb4fc11554c46aa4281f87",
+    "tx_type": "ORDER_EXECUTED"
+   }
+  },
+  {
+   "block_hash": "d4db0d3d25280d28e204608459971ed176be555dfd23dadac22e5d6ba76dd97e",
+   "block_header": {
+    "index": 357,
+    "merkle_root": "fa45d2f90d585242c5c1908ddf515182521b0451933f31bc5109942e608abadd",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 6
+    },
+    "previous_hash": "570134e15fa8fd3aed3a7a308c4ad67c59313d423c71aa8913da59fb5f248f2b",
+    "timestamp": 1794849599.6177723,
+    "version": 1
+   },
+   "block_index": 357,
+   "block_signature": "ffd87c55949d8a482ab7746b76ef6c276aec90bb27e4cdc78e84e2db930072d7c21d200185e3b98267306197d44ac2a2762be334ff9a3533c2ec48749c7bf806",
+   "merkle_proof": [
+    {
+     "hash": "9dcce047b0e41c3d88b3360bf1b351a3642f9d387753f1d6fd0a072495b6fa22",
+     "side": "right"
+    },
+    {
+     "hash": "3e8540284d04dfe5887f3ad5144fa373eeebb96cf2a53946cfdb4c42cdb78c39",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "fa45d2f90d585242c5c1908ddf515182521b0451933f31bc5109942e608abadd",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849599.6173046,
+    "cycle_id": "2024-04-04",
+    "event_date": "2024-04-04",
+    "nonce": 1779,
+    "payload": {
+     "experiment_id": "base_auto",
+     "fills": [
+      {
+       "fee": 9.98066765,
+       "price": 47.98397908,
+       "shares": 208,
+       "side": "BUY",
+       "slippage_cost": 4.9878399
+      }
+     ],
+     "legacy_hash": "01724b8e5f363507c9f73eb4f31d89c246403f075766e73de927e2eb597c8128",
+     "legacy_index": 1422,
+     "migrated": true,
+     "payload_hash": "59e792e48626eb5eba179a976b83b524efc738a2eaff08a2a1bdf23ba15cc6ff",
+     "reason": "ex\u00e9cut\u00e9",
+     "status": "EXECUTED",
+     "total_fees": 9.98066765,
+     "total_shares": 208,
+     "total_slippage_cost": 4.9878399
+    },
+    "signature": "3f207d240df4f9242242f7c078f19bf9e3eecbc41ce40829ab207f6fdf5bfb5219e3b18ba8ec2dda4648899eb2964575b8e0cf837b3f890f0b5d20c69b8f5f01",
+    "signer_id": "migration",
+    "tx_hash": "9880b920b900161bc1654ae61563c7e86a66fb4c113b2fa222c6df501c6527a1",
+    "tx_type": "ORDER_EXECUTED"
+   }
+  },
+  {
+   "block_hash": "2cdf4584984f4e717ae2bdb8139e5f221b27ecedaabf67c7b0ed05d0cf8fd12a",
+   "block_header": {
+    "index": 364,
+    "merkle_root": "fac83a7de0527c3baad4405f3a318b5f570027f80fab0c9b0a2f1898fb080bd1",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 6
+    },
+    "previous_hash": "8c0d693561cfb67d6d4697a004629274b5e226101af4974f80a11278ec821439",
+    "timestamp": 1794849599.6333814,
+    "version": 1
+   },
+   "block_index": 364,
+   "block_signature": "92815686d10115b9592ad7b98977cddde84e3fb0605f82acab6c8a1a02f2a5114eaf01fcb7da6a7bdc9ab69401f113f8571517fcbfa7ef670c0464389046a70b",
+   "merkle_proof": [
+    {
+     "hash": "746a5dbb48f6c527c6c28261e6a38806384a85a3f506d30fa1dfbba64f375dc4",
+     "side": "right"
+    },
+    {
+     "hash": "7c14852e469a12fe00c24127a11ed2dc8d2dec0e848253e8f7fa89eaca4b569b",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "fac83a7de0527c3baad4405f3a318b5f570027f80fab0c9b0a2f1898fb080bd1",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849599.6329308,
+    "cycle_id": "2024-04-15",
+    "event_date": "2024-04-15",
+    "nonce": 1815,
+    "payload": {
+     "experiment_id": "base_auto",
+     "fills": [
+      {
+       "fee": 10.0383069,
+       "price": 48.49423622,
+       "shares": 207,
+       "side": "BUY",
+       "slippage_cost": 5.01664513
+      }
+     ],
+     "legacy_hash": "b0c0a385819bc075bd34f9201bb566320d659e1604ef36e94646c732d634fd59",
+     "legacy_index": 1450,
+     "migrated": true,
+     "payload_hash": "885c69e1874a56b3adef7813b12eb3e02f505b90444e69fa47ee2027e5aa5508",
+     "reason": "ex\u00e9cut\u00e9",
+     "status": "EXECUTED",
+     "total_fees": 10.0383069,
+     "total_shares": 207,
+     "total_slippage_cost": 5.01664513
+    },
+    "signature": "42f7dcc4c294c0743d5e25d70e2a1c0cd5fcba37c9ff083bb82c14ac52c1affee96fc8a305772e290deb8b870dac2204967e1d3e9540e6b1a0803d203e605408",
+    "signer_id": "migration",
+    "tx_hash": "f00b0feb04406cc66cbfa096714f0ef1b5780720e0100ff39961543e65157344",
+    "tx_type": "ORDER_EXECUTED"
+   }
+  },
+  {
+   "block_hash": "d3d48b1c67baa9bbafe8c7e57d2dcede47a5d713ce7083e9120a073de3549b32",
+   "block_header": {
+    "index": 365,
+    "merkle_root": "c6eb6c66d752f5f1088ffd74b85d2e6327783c2e140c02a888ea3d0097606bf6",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 6
+    },
+    "previous_hash": "2cdf4584984f4e717ae2bdb8139e5f221b27ecedaabf67c7b0ed05d0cf8fd12a",
+    "timestamp": 1794849599.6358168,
+    "version": 1
+   },
+   "block_index": 365,
+   "block_signature": "5a1e0b94a1c0b4f837101084383f50dd6f694c15c426e4697089ea1e7b83abc2ee10521d89c3e4ac3012c8613133c25dd06658f6ca097b8ef8718f4c26d4a301",
+   "merkle_proof": [
+    {
+     "hash": "79e1469f4335144b26b71dfe32ccf546f6cd997186686110da56a0c59c0897f3",
+     "side": "right"
+    },
+    {
+     "hash": "5b8dfcd179097681e13c7ad7080615ae42c5b94f2ce774943915a476105524cf",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "c6eb6c66d752f5f1088ffd74b85d2e6327783c2e140c02a888ea3d0097606bf6",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849599.6352947,
+    "cycle_id": "2024-04-16",
+    "event_date": "2024-04-16",
+    "nonce": 1821,
+    "payload": {
+     "experiment_id": "base_auto",
+     "fills": [
+      {
+       "fee": 9.988992,
+       "price": 48.024,
+       "shares": 208,
+       "side": "BUY",
+       "slippage_cost": 4.992
+      }
+     ],
+     "legacy_hash": "3edb3e31f11d9d9eabcf84b67c20b5b2f7f06be5bb8ccd7cab2bdd9631fe91ab",
+     "legacy_index": 1454,
+     "migrated": true,
+     "payload_hash": "6953b65537f1c9a8557ff84e5fe6ba5ce86e7face64d2602b3074a34c087da5b",
+     "reason": "ex\u00e9cut\u00e9",
+     "status": "EXECUTED",
+     "total_fees": 9.988992,
+     "total_shares": 208,
+     "total_slippage_cost": 4.992
+    },
+    "signature": "82af5f5e8f2fc20b331a720baafc9ce6fa3e0d8b19b01e64325a5c469fbca82637b774c175b072db3c4d638fd1e8651bb3aa5cfdebc23fdbd665fdf58746b800",
+    "signer_id": "migration",
+    "tx_hash": "bbec97994a223e6f0657c98246b3bb094b2036541a4b44dc737fb3e273d1576c",
+    "tx_type": "ORDER_EXECUTED"
+   }
+  },
+  {
+   "block_hash": "df0d5f43c48adbc42403f04e3d350ef71ef986db69603d7ff0848d51e7fd36eb",
+   "block_header": {
+    "index": 440,
+    "merkle_root": "d7bf1a3ad7e82c74314f6bcb70e027584bc3796c0153687eb8decf3269904c0a",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 6
+    },
+    "previous_hash": "9969deceb021591be3d87338f372f47dafc6965191df386713613bdcde2a361d",
+    "timestamp": 1794849599.7990882,
+    "version": 1
+   },
+   "block_index": 440,
+   "block_signature": "d5ca0b4657440f96f4734dcbf3831e889e112aa37b27c4e0b3d9b77ad1f88fb67dfce848c1a6863969fd6851ae981b89303d94c3a3bc6a7247bc82104c148c04",
+   "merkle_proof": [
+    {
+     "hash": "d20529b429b3acf6c4aa1c7e3c64424c8eb2bf55a65a1e80627b4887fc70913c",
+     "side": "right"
+    },
+    {
+     "hash": "a012bdd9bd8d0c3264f13a9a7c82cff1deaff111adabfdc618c6f76ea0909daf",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "d7bf1a3ad7e82c74314f6bcb70e027584bc3796c0153687eb8decf3269904c0a",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849599.7986627,
+    "cycle_id": "2024-08-02",
+    "event_date": "2024-08-02",
+    "nonce": 2197,
+    "payload": {
+     "experiment_id": "base_auto",
+     "fills": [
+      {
+       "fee": 9.87353414,
+       "price": 46.57327424,
+       "shares": 212,
+       "side": "BUY",
+       "slippage_cost": 4.93429992
+      }
+     ],
+     "legacy_hash": "bd341d3b79e585c3fab2ed10ac746a7da337b5e6fede147f16f84f4362d9354d",
+     "legacy_index": 1754,
+     "migrated": true,
+     "payload_hash": "27bc866123677d39528f006cb7a03637c05f715155dbc7f0f8acbd29ad049615",
+     "reason": "ex\u00e9cut\u00e9",
+     "status": "EXECUTED",
+     "total_fees": 9.87353414,
+     "total_shares": 212,
+     "total_slippage_cost": 4.93429992
+    },
+    "signature": "8454ffa494a10af2aa6bdffd71f410e81e4878707bbb9f1aa817a134fd39ea1baf28ff872d55e05ea9e50a52c48b28425c66322efa72a8a7a9fea3facd39a80d",
+    "signer_id": "migration",
+    "tx_hash": "e5e9491f637cc97df55379894778caf6144b5e8b8903fbe3f6ba0c3ce02f33e0",
+    "tx_type": "ORDER_EXECUTED"
+   }
+  },
+  {
+   "block_hash": "2bd64f8a391815f9026a402fde39f79f64aacb23482a32e660befbfbeb59de28",
+   "block_header": {
+    "index": 441,
+    "merkle_root": "d386eb33ff6c0f175b773687034328bf18b1d1b2f2ee38505a4ebf780204446e",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 6
+    },
+    "previous_hash": "df0d5f43c48adbc42403f04e3d350ef71ef986db69603d7ff0848d51e7fd36eb",
+    "timestamp": 1794849599.8014839,
+    "version": 1
+   },
+   "block_index": 441,
+   "block_signature": "6051268f9741778988dcc801a89328e0a2bebf092ebff3fcf6da6baf4e0a389c601aea569b8c455530c639836a9a7837cd939fc599f71486e741fb04b259bb0b",
+   "merkle_proof": [
+    {
+     "hash": "873b7beb61f54cafd03ad56796d60d5c0232190a0788db5bcfcccf270389c224",
+     "side": "right"
+    },
+    {
+     "hash": "57ecc13e9513902c0f4271c8eadcb72c0506dd3f10b5fded2b2b2fe4d02eac1e",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "d386eb33ff6c0f175b773687034328bf18b1d1b2f2ee38505a4ebf780204446e",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849599.8010345,
+    "cycle_id": "2024-08-05",
+    "event_date": "2024-08-05",
+    "nonce": 2203,
+    "payload": {
+     "experiment_id": "base_auto",
+     "fills": [
+      {
+       "fee": 9.76037775,
+       "price": 44.772375,
+       "shares": 218,
+       "side": "BUY",
+       "slippage_cost": 4.87775
+      }
+     ],
+     "legacy_hash": "681cc3a6d0ae5df163069bb79540984afedcb003f4d609815ec019daf78118d2",
+     "legacy_index": 1758,
+     "migrated": true,
+     "payload_hash": "f65677cdaef48922268def4c87acde7bf891e499ece297d83489953f75275936",
+     "reason": "ex\u00e9cut\u00e9",
+     "status": "EXECUTED",
+     "total_fees": 9.76037775,
+     "total_shares": 218,
+     "total_slippage_cost": 4.87775
+    },
+    "signature": "58c22a158062e2eb01023b38862c6ee6ae3317635c6d9a3bd24ee398b7c858452678e31a55a5cbaa91966a271b8a3a432469316b989ca143b30a74203300090c",
+    "signer_id": "migration",
+    "tx_hash": "eaa533241ee6440727834784b4c686ef559d1d11e0ef0bb5d084fb96c7a81307",
+    "tx_type": "ORDER_EXECUTED"
+   }
+  },
+  {
+   "block_hash": "cd85e69a3c96d843d8bd0d9e65f70d9959bc05df681326873fb13d4bcdeadfb9",
+   "block_header": {
+    "index": 442,
+    "merkle_root": "d7fdf0728729c1fc1c0cd3b04e556c6cfa74a102859586cf62de0dead49057e1",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 6
+    },
+    "previous_hash": "2bd64f8a391815f9026a402fde39f79f64aacb23482a32e660befbfbeb59de28",
+    "timestamp": 1794849599.8038409,
+    "version": 1
+   },
+   "block_index": 442,
+   "block_signature": "56022de33dd509e204a05465108e7dbdb4037635488bfa4fb3814e29c0de1bb9071f6a8992f0630d77783807d9ea8573a344ecfac5f4c349f1a0bc1bfbbc700b",
+   "merkle_proof": [
+    {
+     "hash": "a2e5f95bfa39d5dde4cb6f1c53426d0adb81130de186bf70ca528c179fd378a9",
+     "side": "right"
+    },
+    {
+     "hash": "866181ef7cd435da1e8b76e8549aa51ecd41bd4780c11cc9828d729d6a720a3a",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "d7fdf0728729c1fc1c0cd3b04e556c6cfa74a102859586cf62de0dead49057e1",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849599.803399,
+    "cycle_id": "2024-08-06",
+    "event_date": "2024-08-06",
+    "nonce": 2209,
+    "payload": {
+     "experiment_id": "base_auto",
+     "fills": [
+      {
+       "fee": 1.31783854,
+       "price": 45.44270817,
+       "shares": 29,
+       "side": "BUY",
+       "slippage_cost": 0.65858997
+      }
+     ],
+     "legacy_hash": "1ae02f6dfaeb6e3512f3762109c5a110b40d4186e4295c4f6a607fcf969caa87",
+     "legacy_index": 1762,
+     "migrated": true,
+     "payload_hash": "e1ffa01f0d0a7e4d81e3b6238e311847bdd9b20f2162f3a717a64f0bf4fcd0b7",
+     "reason": "r\u00e9duit de 32 \u00e0 29 au prix r\u00e9el",
+     "status": "EXECUTED",
+     "total_fees": 1.31783854,
+     "total_shares": 29,
+     "total_slippage_cost": 0.65858997
+    },
+    "signature": "c91f3630fae55c42f2bd8712aa823a342335b48cbb62a30f3b7e679454740d07b4657e08ddd8345e4969f95a86d2e3a529a3ec93915d55fcbefdd86798d8dc06",
+    "signer_id": "migration",
+    "tx_hash": "4459abee37f808472305a5e987350493861e3ecb8ab9684b9b58439493bf6b7d",
+    "tx_type": "ORDER_EXECUTED"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "bf1fd031efd92a2fa15da4f54feee42e31cc53718289a62c0057dbd1d61628a1",
+     "side": "left"
+    },
+    {
+     "hash": "09db0b47f9be354fd0d61abe414dd09c096b36d1280b3c6b42b0c1a68bb89022",
+     "side": "right"
+    },
+    {
+     "hash": "d150875f008fa69a6871d8563d969fad3329f181be04054d0cb8502f4724bc41",
+     "side": "right"
+    },
+    {
+     "hash": "8171475e7cbc6d0ba9bbbe58a820b296427baba5744ac7bebc1fe880995aca1d",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 1,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2232988,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4894,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "outputs/backtesting/performance_metrics.csv",
+     "role": "performance_metrics",
+     "sha256": "fc6149e959193692d3b7d7c0885596300cebb19763a76559fd595fe869cdcbdc",
+     "size": 6169
+    },
+    "signature": "b057e2d4c3139b4f3d29e31dcef4f8de5ebdc98042a6865e5110400a0a861c16f6f7735e41da8e737836475c30efe72fb6413c970a4e60d4debefff19e9c6f09",
+    "signer_id": "backtest_engine",
+    "tx_hash": "064bdb518165eb2f1e03192521e7ca81189df4d6a902da18118aa934c1fd954f",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "0ad377ce2376c3ee4007c65dfefc9c77b21cdae467b790fce97123a710779140",
+     "side": "right"
+    },
+    {
+     "hash": "5f940274e7f0468e19a2eb557c5d086a09f665a193f035254fb11bd01adb6d65",
+     "side": "left"
+    },
+    {
+     "hash": "d150875f008fa69a6871d8563d969fad3329f181be04054d0cb8502f4724bc41",
+     "side": "right"
+    },
+    {
+     "hash": "8171475e7cbc6d0ba9bbbe58a820b296427baba5744ac7bebc1fe880995aca1d",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 2,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2237022,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4895,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "outputs/backtesting/equity_curve.csv",
+     "role": "equity_curve",
+     "sha256": "27ab1dfb5643ee6a8bbfdcf424da28e971f64861ec50112ea1652ec3f52da7fd",
+     "size": 164093
+    },
+    "signature": "d9428c19f5d8e442220d3e08e6a0af22a178827bd2163ad5974ab973bef112f185af17e1d7cb15df2e6997a0b5fcc4db44cb03d714a425283d8a6e09f181a60b",
+    "signer_id": "backtest_engine",
+    "tx_hash": "45c2c35cdc5e2403b44bf4e75f55f2c154d93bca51dff918c2d6a8a512349eb6",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "43283082e0d9c9b2c0bd788883f1e4a097de47ef93a481a698166ab226946efe",
+     "side": "left"
+    },
+    {
+     "hash": "5f940274e7f0468e19a2eb557c5d086a09f665a193f035254fb11bd01adb6d65",
+     "side": "left"
+    },
+    {
+     "hash": "d150875f008fa69a6871d8563d969fad3329f181be04054d0cb8502f4724bc41",
+     "side": "right"
+    },
+    {
+     "hash": "8171475e7cbc6d0ba9bbbe58a820b296427baba5744ac7bebc1fe880995aca1d",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 3,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2239177,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4896,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "outputs/backtesting/trades.csv",
+     "role": "trades",
+     "sha256": "e2483d3d2e1a7114dc2bbeb3daf81ceef11d48c2a2230c36a37cc11da8b0c0f3",
+     "size": 1310
+    },
+    "signature": "4f1ec1bb903b3de727d81973a52cc98118334536259e48c7b2478532eb1d92fc11573cffe40a29aa9466daad12de7be7da00c5d014e65b0d5945c567b30ca709",
+    "signer_id": "backtest_engine",
+    "tx_hash": "9357b46a8f459a5a6d16bd1c66d2486377dc917892d29672b7cffc8b40940b9f",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "aa31a5b10428559de04ff88e14fa0ad77ab8df345f5c3c3456170f0c2441d2e9",
+     "side": "right"
+    },
+    {
+     "hash": "663af054e64d589592060d15d946aa12eea3268f73ee5935793625226e37f25f",
+     "side": "right"
+    },
+    {
+     "hash": "1a033c070a0c9e0b51089b8d2d0f48ddafec99b63a7a8cd2df2bbb8dbdd00fa4",
+     "side": "left"
+    },
+    {
+     "hash": "8171475e7cbc6d0ba9bbbe58a820b296427baba5744ac7bebc1fe880995aca1d",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2242615,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4897,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "outputs/backtesting/decisions.csv",
+     "role": "decisions",
+     "sha256": "2a67c69e437347faf0806b81e9b613d87eaefa0774879601732e411f296ebbe4",
+     "size": 144605
+    },
+    "signature": "307ba35cc8e35cb37ebedcf63b78c9a9a00477593345ed54b5e7973d6e8d670aa26472f1faf755e64bbb35b696f0c9d1b35f83920661dc8b878ac73806968607",
+    "signer_id": "backtest_engine",
+    "tx_hash": "1ec90c417a7f59c8f8ad22f76ebb26b4d0f95fcf031955c7e3ac9cca82db69a4",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "c03f590be1808a03ff29759f36aeabcab521c7081ddc8651dfce9f3c47dffaff",
+     "side": "left"
+    },
+    {
+     "hash": "663af054e64d589592060d15d946aa12eea3268f73ee5935793625226e37f25f",
+     "side": "right"
+    },
+    {
+     "hash": "1a033c070a0c9e0b51089b8d2d0f48ddafec99b63a7a8cd2df2bbb8dbdd00fa4",
+     "side": "left"
+    },
+    {
+     "hash": "8171475e7cbc6d0ba9bbbe58a820b296427baba5744ac7bebc1fe880995aca1d",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 5,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2245286,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4898,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "outputs/backtesting/benchmark_comparison.csv",
+     "role": "benchmark_comparison",
+     "sha256": "c9728ef22fb12367f4d4667227852de9fde227ac96e27742b068c9bb385f9ba7",
+     "size": 389
+    },
+    "signature": "c284791adc056f63a5d49d647236ef97a9d38acc1c0dff239b4ba7d9a824066793c4da7c2b35c22f00492f8ed91651ba32c20bb5450ba128b788a5946c5e6d06",
+    "signer_id": "backtest_engine",
+    "tx_hash": "da91854f8221e83b4a322cc144ba10b42164308cee0e19522544695e61da4549",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "b282604a719b2979bb41e392bcc7052efecb8b396b232e34f3e294addc67adeb",
+     "side": "right"
+    },
+    {
+     "hash": "67da4ae2f77e2bdf1ab970e0466d6f749bbf0c7084116df2149d251607d43b88",
+     "side": "left"
+    },
+    {
+     "hash": "1a033c070a0c9e0b51089b8d2d0f48ddafec99b63a7a8cd2df2bbb8dbdd00fa4",
+     "side": "left"
+    },
+    {
+     "hash": "8171475e7cbc6d0ba9bbbe58a820b296427baba5744ac7bebc1fe880995aca1d",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 6,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2247913,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4899,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "outputs/backtesting/risk_profile.csv",
+     "role": "risk_profile",
+     "sha256": "9132ba433d39c950868287a4b2cb09e258f46fdc864899a573c96ff3cae58eb4",
+     "size": 1589
+    },
+    "signature": "0a175fbccf9e2cefd2e36c1fa495284bc98c5377db60623bf285110f459c16228f81baf1d83acbb36f3271c296b308567e281674cb9baddf3943fdf17e299f0b",
+    "signer_id": "backtest_engine",
+    "tx_hash": "56797f2c0c46c564de6bc33a934f1b2cab5687367687167abb728378879f00de",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "52a15e20994ce3d142828dc16b39e9e7c2405bc29fba7bed57221a951b158d38",
+     "side": "left"
+    },
+    {
+     "hash": "67da4ae2f77e2bdf1ab970e0466d6f749bbf0c7084116df2149d251607d43b88",
+     "side": "left"
+    },
+    {
+     "hash": "1a033c070a0c9e0b51089b8d2d0f48ddafec99b63a7a8cd2df2bbb8dbdd00fa4",
+     "side": "left"
+    },
+    {
+     "hash": "8171475e7cbc6d0ba9bbbe58a820b296427baba5744ac7bebc1fe880995aca1d",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 7,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2250524,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4900,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "reports/06_backtesting_report.md",
+     "role": "backtesting_report",
+     "sha256": "a022085e5905bdb372c523e7b94d9f799d103d8e85fe5c47d234bb103e2f7dc8",
+     "size": 15696
+    },
+    "signature": "e55307670f1c987c2007f9221b56dc10d2eb5a7590aaf02c3b6e02cfcd3279fae42f1c6784653659a6cab3196f7f8051e1cc8d8366cafd07668fc27b2dc0db0a",
+    "signer_id": "backtest_engine",
+    "tx_hash": "f0493744da9aaac8f925ceaa2adabd6c30df6927c21d97b85928b2b6b0b8af34",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "2487cbf3672cab6dde25dfc35934076db6a34b852c30ab2e5220cd5590ca4386",
+     "side": "right"
+    },
+    {
+     "hash": "a1db5d616a59c23e05efef2cd2dd881151f4378ac28fc72f46de19f2f71eb654",
+     "side": "right"
+    },
+    {
+     "hash": "1e9cf0aba574d1b94aa026445527ad2e3b23b2192ec9001f80a526dc4a34c21f",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 8,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2252975,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4901,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "config/backtesting.yaml",
+     "role": "backtesting_config",
+     "sha256": "5b77da3e21c4a07602d4c7440a7db15d08e7324ce63521a75fcea13539200f2f",
+     "size": 3131
+    },
+    "signature": "5df57b65eb8a9f4908adb9a5563532a263526f7e49640e356eceb33ed72fb51fdf44d15266a9c365bf91f8f68e48209bd8ce7cab1296dc4686fc0471d4967a00",
+    "signer_id": "backtest_engine",
+    "tx_hash": "0ae80b4a779e410845581544ee4ed8cb3492436faea3cbd2fbc0150db94a8a57",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+   "block_header": {
+    "index": 981,
+    "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 11
+    },
+    "previous_hash": "42ac441c874b8c6a9b42b47c5aec76acb553aee31239f6597b92f92228bc48c2",
+    "timestamp": 1794849601.226089,
+    "version": 1
+   },
+   "block_index": 981,
+   "block_signature": "678fc1b1d7b7ee5efc35503f0f0fe1eab472901caf42ab13538bf91ad138c02e80103119ebecacec7cabdfbf4ca137e1ad4906829c62d5a1a37ee04f74819e08",
+   "merkle_proof": [
+    {
+     "hash": "43855c184c1aa1757eadc091174683eff5aa9a032d88f9f3ba24fbfebd044ab4",
+     "side": "left"
+    },
+    {
+     "hash": "a1db5d616a59c23e05efef2cd2dd881151f4378ac28fc72f46de19f2f71eb654",
+     "side": "right"
+    },
+    {
+     "hash": "1e9cf0aba574d1b94aa026445527ad2e3b23b2192ec9001f80a526dc4a34c21f",
+     "side": "left"
+    }
+   ],
+   "merkle_root": "416a8c8a76170d1dc92e83ce6e684ca067f433fe2eb0a94a4331d3773175f10d",
+   "position": 9,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2255795,
+    "cycle_id": "stage6_backtest",
+    "event_date": "report",
+    "nonce": 4902,
+    "payload": {
+     "experiment_id": "stage6_backtest",
+     "path": "config/trading.yaml",
+     "role": "strategy_config",
+     "sha256": "084155dfac1721292af71d495be473021bc56328ad0f60b138eef58317ca3f8d",
+     "size": 1129
+    },
+    "signature": "b7353220afce3dc44ba26973e45b68cc5719b08c58f9c6a59f3ec4ca5a72b3c5410d8bc3812b74a477c272d863ea00d266abdf90b80043677cbb577b7b35d607",
+    "signer_id": "backtest_engine",
+    "tx_hash": "44188dbf8eb5a149187e904ede0db31d3d4b7a125000d6a957e9e365e2396d4e",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "cbde9fe2959b56766b0844f3fa7610fca0518f89f7ed9f825bc0a69eca9b4ab9",
+   "block_header": {
+    "index": 982,
+    "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 10
+    },
+    "previous_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+    "timestamp": 1794849601.2409449,
+    "version": 1
+   },
+   "block_index": 982,
+   "block_signature": "086e5c759ea3d3807b095b2855a5e898aeaeeaa30098e3e1d4a8a0b6be3433a83071321e6197a9b29d2c3f29dfe80be565ce1c06c57dadab36c9f16d0290f600",
+   "merkle_proof": [
+    {
+     "hash": "6d5ea3b80d8ecb8ca55b1828931a547c58a0351e6b21c6fcf911823b446c0f10",
+     "side": "left"
+    },
+    {
+     "hash": "f039cab8f224207465fe449e5e2ffd0c629361b1fca66c8b195ca5b597794a3f",
+     "side": "right"
+    },
+    {
+     "hash": "517ee82cccf22c54f73fd9385950b772845d2c2832cc339e87b91e1f26c4ce7c",
+     "side": "right"
+    },
+    {
+     "hash": "b59b37434471c175e28c6cd8c9da75be8223eee2e6a438037976ba3587560615",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+   "position": 1,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2299926,
+    "cycle_id": "stage5_ledgers",
+    "event_date": "report",
+    "nonce": 4905,
+    "payload": {
+     "experiment_id": "stage5_ledgers",
+     "path": "outputs/multi_agent/base_auto/ledger.jsonl",
+     "role": "stage5_ledger_base_auto",
+     "sha256": "9c51a0404b82d1d41b9258c8108676dd10a97a1ee4d8467e08954b3c5dd70f75",
+     "size": 2328004
+    },
+    "signature": "078fd70ec8cd718c2b0d43f9363874d22ea33f758a88f3a100793248b4c82ab055db17f1aabfedef46c5bc9e1f2ebf2e8c68245fd4e3165df617d1112f1f4c07",
+    "signer_id": "backtest_engine",
+    "tx_hash": "aaf0f047eee3ed21d72155197e137a3ff68401f48baa5949214daf8ec05acb43",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "cbde9fe2959b56766b0844f3fa7610fca0518f89f7ed9f825bc0a69eca9b4ab9",
+   "block_header": {
+    "index": 982,
+    "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 10
+    },
+    "previous_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+    "timestamp": 1794849601.2409449,
+    "version": 1
+   },
+   "block_index": 982,
+   "block_signature": "086e5c759ea3d3807b095b2855a5e898aeaeeaa30098e3e1d4a8a0b6be3433a83071321e6197a9b29d2c3f29dfe80be565ce1c06c57dadab36c9f16d0290f600",
+   "merkle_proof": [
+    {
+     "hash": "7a40cf1dc5535a31744d9ad32ecf733c690ed91bfacd9b23260bebc5437a4041",
+     "side": "right"
+    },
+    {
+     "hash": "5e2e710f495cf5f6375412ce3514d4fea02cf9ac54eb05f43dc168ace21bac18",
+     "side": "left"
+    },
+    {
+     "hash": "517ee82cccf22c54f73fd9385950b772845d2c2832cc339e87b91e1f26c4ce7c",
+     "side": "right"
+    },
+    {
+     "hash": "b59b37434471c175e28c6cd8c9da75be8223eee2e6a438037976ba3587560615",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+   "position": 2,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2327774,
+    "cycle_id": "stage5_ledgers",
+    "event_date": "report",
+    "nonce": 4906,
+    "payload": {
+     "experiment_id": "stage5_ledgers",
+     "path": "outputs/multi_agent/demo_theta0_auto/ledger.jsonl",
+     "role": "stage5_ledger_demo_theta0_auto",
+     "sha256": "00caaab88bf5d09aba88126073f0223d88c91de348c98bb13c11bd6d42586b5c",
+     "size": 2740561
+    },
+    "signature": "acd24e1739ce5fa4edd89d8516c70e4a4391e287ad365b2119dc4d5e318ebdeec99c4e21c6328c63c5a55339daa351208b9b571e64a1efc4bf378527f5186400",
+    "signer_id": "backtest_engine",
+    "tx_hash": "237109c4360b53e6e908b9a21bd77a4b96c62224a9805d34040a39752040b5a7",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "cbde9fe2959b56766b0844f3fa7610fca0518f89f7ed9f825bc0a69eca9b4ab9",
+   "block_header": {
+    "index": 982,
+    "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 10
+    },
+    "previous_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+    "timestamp": 1794849601.2409449,
+    "version": 1
+   },
+   "block_index": 982,
+   "block_signature": "086e5c759ea3d3807b095b2855a5e898aeaeeaa30098e3e1d4a8a0b6be3433a83071321e6197a9b29d2c3f29dfe80be565ce1c06c57dadab36c9f16d0290f600",
+   "merkle_proof": [
+    {
+     "hash": "cb335e089dd76a0160f7e7d31700ef997fe41b70fdeb5652a5808610959aface",
+     "side": "left"
+    },
+    {
+     "hash": "5e2e710f495cf5f6375412ce3514d4fea02cf9ac54eb05f43dc168ace21bac18",
+     "side": "left"
+    },
+    {
+     "hash": "517ee82cccf22c54f73fd9385950b772845d2c2832cc339e87b91e1f26c4ce7c",
+     "side": "right"
+    },
+    {
+     "hash": "b59b37434471c175e28c6cd8c9da75be8223eee2e6a438037976ba3587560615",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+   "position": 3,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2366931,
+    "cycle_id": "stage5_ledgers",
+    "event_date": "report",
+    "nonce": 4907,
+    "payload": {
+     "experiment_id": "stage5_ledgers",
+     "path": "outputs/multi_agent/demo_theta0_human/ledger.jsonl",
+     "role": "stage5_ledger_demo_theta0_human",
+     "sha256": "9559862252b3e3d4ab9230673203dfc6d86a3307eeb95458acc3c1552270e300",
+     "size": 4062648
+    },
+    "signature": "3e9e8700b0166122a7aee5bbaf2ed59656c7cc0f2f041f65048517c0e1d76e937865f76176c4c891009e56e561d83a9793e03a418d158f68660cf0d42920d903",
+    "signer_id": "backtest_engine",
+    "tx_hash": "d664935937388e7895b12155201a48458512db5d55da702f93e02ad0e598d65a",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "cbde9fe2959b56766b0844f3fa7610fca0518f89f7ed9f825bc0a69eca9b4ab9",
+   "block_header": {
+    "index": 982,
+    "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 10
+    },
+    "previous_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+    "timestamp": 1794849601.2409449,
+    "version": 1
+   },
+   "block_index": 982,
+   "block_signature": "086e5c759ea3d3807b095b2855a5e898aeaeeaa30098e3e1d4a8a0b6be3433a83071321e6197a9b29d2c3f29dfe80be565ce1c06c57dadab36c9f16d0290f600",
+   "merkle_proof": [
+    {
+     "hash": "de135aaf3b89437a31be511f0a6b22c0d6dc12bc67b9dacb3e5ff0660551525e",
+     "side": "right"
+    },
+    {
+     "hash": "2032bc5ad9b662b66567cf9b505bb2ac24bfcc3adf2efbb27917bb845f8a1230",
+     "side": "right"
+    },
+    {
+     "hash": "1c893b1cf855dff8b2201708c11cb4c19337a95520304de76dbbf2af1c19b8ed",
+     "side": "left"
+    },
+    {
+     "hash": "b59b37434471c175e28c6cd8c9da75be8223eee2e6a438037976ba3587560615",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+   "position": 4,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2393053,
+    "cycle_id": "stage5_ledgers",
+    "event_date": "report",
+    "nonce": 4908,
+    "payload": {
+     "experiment_id": "stage5_ledgers",
+     "path": "outputs/multi_agent/demo_tight_limits/ledger.jsonl",
+     "role": "stage5_ledger_demo_tight_limits",
+     "sha256": "8f6373ceeb46c4fdaa7a4b7f5d310d8e666a12dcf4cfbf74ec35d357834e94b6",
+     "size": 2803490
+    },
+    "signature": "b9f4817cb8d0519191c99001ddd4ac8f00312110b7896831b2447382f2892014e804a60385bdaf0d887b4e83a455c972d654834addb9890938eb554626540707",
+    "signer_id": "backtest_engine",
+    "tx_hash": "088fc60d82a23158297d1fdf97449fb6d59290e4f455fc4006fe6866bae311bc",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "cbde9fe2959b56766b0844f3fa7610fca0518f89f7ed9f825bc0a69eca9b4ab9",
+   "block_header": {
+    "index": 982,
+    "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 10
+    },
+    "previous_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+    "timestamp": 1794849601.2409449,
+    "version": 1
+   },
+   "block_index": 982,
+   "block_signature": "086e5c759ea3d3807b095b2855a5e898aeaeeaa30098e3e1d4a8a0b6be3433a83071321e6197a9b29d2c3f29dfe80be565ce1c06c57dadab36c9f16d0290f600",
+   "merkle_proof": [
+    {
+     "hash": "e6eecadae7ce1514b2b0b472bf3f071e81ebab76253229f9a9e83265bd6621aa",
+     "side": "left"
+    },
+    {
+     "hash": "2032bc5ad9b662b66567cf9b505bb2ac24bfcc3adf2efbb27917bb845f8a1230",
+     "side": "right"
+    },
+    {
+     "hash": "1c893b1cf855dff8b2201708c11cb4c19337a95520304de76dbbf2af1c19b8ed",
+     "side": "left"
+    },
+    {
+     "hash": "b59b37434471c175e28c6cd8c9da75be8223eee2e6a438037976ba3587560615",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+   "position": 5,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.239626,
+    "cycle_id": "stage5_ledgers",
+    "event_date": "report",
+    "nonce": 4909,
+    "payload": {
+     "experiment_id": "stage5_ledgers",
+     "path": "outputs/multi_agent/base_auto/metrics.json",
+     "role": "stage5_metrics_base_auto",
+     "sha256": "2fab9336228491e2c545e30d2c2c746fb33073a915b0b1dff53adbe05354c788",
+     "size": 518
+    },
+    "signature": "c9ec2acd71c1d2a54133f904e0514a8d1423e356266d663f1d61313d989b4d51792037e7a0856168767107fc9a8517c4dc05e2c1b8a67c0010922f28238a920c",
+    "signer_id": "backtest_engine",
+    "tx_hash": "dd28a8ff00959ce313d6f877c60369555d09801aa4f1388fc84c9170e04ebaea",
+    "tx_type": "REPORT_HASH"
+   }
+  },
+  {
+   "block_hash": "cbde9fe2959b56766b0844f3fa7610fca0518f89f7ed9f825bc0a69eca9b4ab9",
+   "block_header": {
+    "index": 982,
+    "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+    "metadata": {
+     "network_id": "deeptradesim-permissioned",
+     "proposer": "authority1",
+     "round": 0,
+     "tx_count": 10
+    },
+    "previous_hash": "8afbda57bac49e74ebb36c4c531603f16b7fb7969ce0b7d148392a8e3f402855",
+    "timestamp": 1794849601.2409449,
+    "version": 1
+   },
+   "block_index": 982,
+   "block_signature": "086e5c759ea3d3807b095b2855a5e898aeaeeaa30098e3e1d4a8a0b6be3433a83071321e6197a9b29d2c3f29dfe80be565ce1c06c57dadab36c9f16d0290f600",
+   "merkle_proof": [
+    {
+     "hash": "3f172203ed5fa78da00f66443ae9a8dad10226c9abbefa66863421dbdb293d6c",
+     "side": "right"
+    },
+    {
+     "hash": "b0284b978f6729e66179bc2fd625912d4259cd177d4e7a4eee267773f5065f5a",
+     "side": "left"
+    },
+    {
+     "hash": "1c893b1cf855dff8b2201708c11cb4c19337a95520304de76dbbf2af1c19b8ed",
+     "side": "left"
+    },
+    {
+     "hash": "b59b37434471c175e28c6cd8c9da75be8223eee2e6a438037976ba3587560615",
+     "side": "right"
+    }
+   ],
+   "merkle_root": "d5070f9cb3297bb93a29722f9852477222419267b6bb214ebd8fc8f5d2392665",
+   "position": 6,
+   "proposer": "authority1",
+   "tx": {
+    "created_at": 1794849601.2398713,
+    "cycle_id": "stage5_ledgers",
+    "event_date": "report",
+    "nonce": 4910,
+    "payload": {
+     "experiment_id": "stage5_ledgers",
+     "path": "outputs/multi_agent/demo_theta0_auto/metrics.json",
+     "role": "stage5_metrics_demo_theta0_auto",
+     "sha256": "f83101fe8594b0817e5e37d139d9dee32485d749b2244cda8432fb6564582d5e",
+     "size": 514
+    },
+    "signature": "b68f8a781ec41a77cdafdf52ab2a05206803b099602fa221997053a94b1d674543283e01ab1b4a92526e16c3152e0f6990181257f1ed177beefe51d3a4e17502",
+    "signer_id": "backtest_engine",
+    "tx_hash": "0da11400ef7d7d033527e8fa11a5a66b17b563586646b84eb063f3113c1ec15d",
+    "tx_type": "REPORT_HASH"
+   }
+  }
+ ],
+ "registry": {
+  "authority1": "cad058368d180eb5df2ab552dbb59559623b27c5871a531daffd893b534f617c",
+  "backtest_engine": "daad2b93bd8c07e8f998d4e846347a2501b4923b9aa3961a188c13bb31681842",
+  "coordinator": "0be6d2a8ce28496776c000dac2abbf8f9fc5eb50a121ab53a76c74cfb5569c70",
+  "execution_agent": "accb666751832ffd21bff42d334a4aa539be20151a9a672daf8c2768aa26c01c",
+  "human_reviewer": "6d52a2e5ab4cc2c02baabac90084798a21e1051aa14dbb9db958f7b8dc34b6fa",
+  "migration": "83b9154570301a0f1db67acb08e976d2a04dab028c4066d750670c92f2382aa3",
+  "portfolio": "0bd5da1721921f9df1274bee261769d20cb86d9844b51d0dd29f2ec9aab308c8",
+  "prediction_agent": "093be19e61a7ebd678f03be673346b7766e0fd55b99de393211566e162f38586",
+  "risk_agent": "8b98bef4d789245a43cec0ddf110cb603f004c58f483fdc42cd2246ae7af4143",
+  "strategy_agent": "62df7fe713128159c2da22e538729faf9806c28c96a2c97c18e1cc296f786588"
+ }
+}

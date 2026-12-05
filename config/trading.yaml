@@ -1,0 +1,16 @@
+# Étape 05 — Paramètres de simulation (HYPOTHÈSES de simulation, pas des exigences du professeur).
+# Tout paramètre financier du système multi-agents provient de ce fichier.
+capital: 100000.0          # capital virtuel initial ($)
+fee_rate: 0.001            # frais : 0,1 % du notionnel
+slippage_rate: 0.0005      # slippage : 0,05 % (achat P(1+s), vente P(1-s))
+max_exposure_fraction: 0.5 # exposition max : valeur de la position <= 50 % de la valeur du portefeuille
+max_order_value: 20000.0   # D8 : plafond par ordre (achats ET ventes)
+min_order_value: 100.0     # ordre minimal après réduction
+order_fraction: 0.10       # taille d'un BUY (fraction de la valeur du portefeuille)
+signal_threshold: null     # null => seuil D5 dérivé des frais/slippage (jamais optimisé sur le Test)
+max_seed_disagreement: null  # filtre optionnel (désactivé par défaut) sur l'écart-type entre graines
+mode: AUTO                 # AUTO | HUMAN_APPROVAL
+model:
+  kind: gru
+  seeds: [42, 43, 44]      # 3 checkpoints étape 4 (models/stage4/gru/config.json)
+period: test               # rejeu sur la période Test uniquement (D7)

@@ -1,0 +1,20 @@
+{
+ "network_id": "deeptradesim-permissioned",
+ "registry": {
+  "authority1": "cad058368d180eb5df2ab552dbb59559623b27c5871a531daffd893b534f617c",
+  "prediction_agent": "093be19e61a7ebd678f03be673346b7766e0fd55b99de393211566e162f38586",
+  "strategy_agent": "62df7fe713128159c2da22e538729faf9806c28c96a2c97c18e1cc296f786588",
+  "risk_agent": "8b98bef4d789245a43cec0ddf110cb603f004c58f483fdc42cd2246ae7af4143",
+  "execution_agent": "accb666751832ffd21bff42d334a4aa539be20151a9a672daf8c2768aa26c01c",
+  "portfolio": "0bd5da1721921f9df1274bee261769d20cb86d9844b51d0dd29f2ec9aab308c8",
+  "coordinator": "0be6d2a8ce28496776c000dac2abbf8f9fc5eb50a121ab53a76c74cfb5569c70",
+  "human_reviewer": "6d52a2e5ab4cc2c02baabac90084798a21e1051aa14dbb9db958f7b8dc34b6fa",
+  "backtest_engine": "daad2b93bd8c07e8f998d4e846347a2501b4923b9aa3961a188c13bb31681842",
+  "migration": "83b9154570301a0f1db67acb08e976d2a04dab028c4066d750670c92f2382aa3"
+ },
+ "authorities": [
+  "authority1"
+ ],
+ "genesis_hash": "9a7f6d37845eed5ba6a447e5c47f2152d7a7ac8e5235ca758330cf882ca7804d",
+ "note": "Cl\u00e9s PUBLIQUES uniquement (registre de confiance \u00e0 \u00e9pingler)."
+}

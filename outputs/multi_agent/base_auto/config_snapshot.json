@@ -1,0 +1,25 @@
+{
+  "hash": "468da0051e40a9b5ac6b25cc34854d5dc2daf3bf7990a18f6d7caea47a1ca43f",
+  "name": "base_auto",
+  "model_kind": "gru",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mode": "AUTO",
+  "period": "test",
+  "trading": {
+    "capital": 100000.0,
+    "fee_rate": 0.001,
+    "slippage_rate": 0.0005,
+    "max_exposure_fraction": 0.5,
+    "max_order_value": 20000.0,
+    "min_order_value": 100.0,
+    "order_fraction": 0.1,
+    "signal_threshold": null,
+    "max_seed_disagreement": null,
+    "effective_threshold": 0.0030000007500002685
+  },
+  "description": ""
+}

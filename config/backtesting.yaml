@@ -1,0 +1,44 @@
+# Étape 06 — Paramètres du BACKTESTING (hypothèses d'évaluation, pas des exigences du professeur).
+# Les paramètres de TRADING (capital, frais, slippage, limites de risque, seuil, modèle) ne sont PAS dupliqués ici :
+# ils restent dans config/trading.yaml (source unique, inchangée depuis l'étape 05).
+trading_config: config/trading.yaml
+period: test                    # période rejouée (le Test a déjà été consulté aux étapes 3-4 : voir limites)
+
+metrics:
+  periods_per_year: 252         # fréquence d'annualisation : 1 observation = 1 séance de bourse
+  risk_free_rate: 0.0           # taux sans risque ANNUEL (composé) pour Sharpe/Sortino. 0 par défaut : aucune série de taux dans le projet
+  mar: null                     # seuil de rendement minimal annuel du Sortino (null => = risk_free_rate)
+  min_observations: 30          # en dessous : métriques annualisées calculées mais signalées « période courte »
+  rolling_window: 63            # fenêtre glissante (≈ 1 trimestre) pour Sharpe/volatilité/exposition
+  var_level: 0.95               # niveau de la VaR/CVaR historiques
+  risk_free_sensitivity: [0.0, 0.02, 0.04]   # tableau de sensibilité du Sharpe/Sortino au taux sans risque (hypothèses)
+
+benchmarks:
+  cash_earns_risk_free: false   # le benchmark Cash ne rapporte rien par défaut
+  passive_exposure: 0.5         # contrôle : exposition passive constante égale au plafond max_exposure_fraction
+
+statistics:
+  placebo_permutations: 300     # rejeux avec prévisions permutées dans le temps (même loi marginale, timing détruit)
+  placebo_seed: 20260601
+  bootstrap_samples: 2000       # bootstrap par blocs des rendements journaliers (IC du Sharpe)
+  bootstrap_block: 20
+  bootstrap_seed: 20260602
+
+# Grilles de SENSIBILITÉ fixées a priori. Elles décrivent la robustesse ; elles ne servent JAMAIS à choisir un paramètre
+# (le Test a déjà été consulté : toute sélection dessus serait une optimisation sur l'échantillon d'évaluation).
+sensitivity:
+  fee_rates: [0.0, 0.0005, 0.001, 0.002, 0.005]
+  slippage_rates: [0.0, 0.00025, 0.0005, 0.001, 0.0025]
+  thresholds: [0.0, 0.001, 0.002, 0.003, 0.005, 0.01]
+  order_fractions: [0.05, 0.10, 0.20]
+  max_exposures: [0.25, 0.5, 0.75, 1.0]
+
+stress:
+  cost_multipliers: [1, 2, 5, 10]            # frais ET slippage multipliés (seuil θ recalculé par la règle D5)
+  execution_delay_sessions: [0, 1]           # 1 = ordre exécuté à l'Open de t+2 au lieu de t+1 (latence)
+  instant_shocks: [-0.10, -0.20, -0.30]      # chocs HYPOTHÉTIQUES appliqués analytiquement à l'exposition observée (pas rejoués)
+  worst_windows: [20, 60, 120]               # pires fenêtres glissantes réelles (séances)
+
+variants:                       # variantes autorisées, définies avant exécution (ne modifient aucune règle financière)
+  - {name: deeptradesim_lstm, model_kind: lstm, description: "Même pipeline, 3 checkpoints LSTM étape 4"}
+  - {name: deeptradesim_human_auto_approve, mode: HUMAN_APPROVAL, approve_all: true, description: "Porte humaine activée, approbation systématique (doit être identique à AUTO)"}

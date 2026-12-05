@@ -1,0 +1,25 @@
+{
+  "hash": "5517e5596a704f9a36acaecb5261d809345069dae4dffbf2fc0c6c484dcf049d",
+  "name": "demo_theta0_human",
+  "model_kind": "gru",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mode": "HUMAN_APPROVAL",
+  "period": "test",
+  "trading": {
+    "capital": 100000.0,
+    "fee_rate": 0.001,
+    "slippage_rate": 0.0005,
+    "max_exposure_fraction": 0.5,
+    "max_order_value": 20000.0,
+    "min_order_value": 100.0,
+    "order_fraction": 0.1,
+    "signal_threshold": 0.0,
+    "max_seed_disagreement": null,
+    "effective_threshold": 0.0
+  },
+  "description": "M\u00c9CANIQUE + contr\u00f4le humain"
+}

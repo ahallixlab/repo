@@ -1,0 +1,5 @@
+kind,clip,diverged,error,grad_norm_max,val_mse
+lstm,,True,Gradient non fini à l'epoch 1.,,
+lstm,1.0,False,,34.551116943359375,0.7544557325175552
+gru,,True,Gradient non fini à l'epoch 1.,,
+gru,1.0,False,,7742513.5,114.1878602074795

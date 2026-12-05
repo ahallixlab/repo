@@ -1,0 +1,232 @@
+{
+  "generated_at_utc": "2026-11-15T04:03:02+00:00",
+  "raw_csv": {
+    "path": "data/raw/CSCO_dataset.csv",
+    "sha256": "d379e8a1b5c163a7a48b6e40748fabd8580f68373fbda2b28f5bf114027bcc17",
+    "hash_matches_stage1": true,
+    "n_rows": 6536,
+    "first_date": "2000-10-02",
+    "last_date": "2026-09-29",
+    "n_missing": 0,
+    "n_duplicate_dates": 0,
+    "dates_sorted": true,
+    "n_nonpositive_prices": 0,
+    "n_nonpositive_volume": 0,
+    "ohlc_inconsistencies": {
+      "high_lt_max_open_close": 0,
+      "low_gt_min_open_close": 0,
+      "high_lt_low": 0
+    },
+    "calendar_gap_days_counts": {
+      "1": 5114,
+      "2": 65,
+      "3": 1180,
+      "4": 173,
+      "5": 2,
+      "7": 1
+    }
+  },
+  "audit_revalidation": [
+    {
+      "check": "n_rows",
+      "expected": 6536,
+      "actual": 6536,
+      "ok": true
+    },
+    {
+      "check": "first_date",
+      "expected": "2000-10-02",
+      "actual": "2000-10-02",
+      "ok": true
+    },
+    {
+      "check": "last_date",
+      "expected": "2026-09-29",
+      "actual": "2026-09-29",
+      "ok": true
+    }
+  ],
+  "target": {
+    "default": "raw",
+    "comparison": {
+      "n": 6514,
+      "correlation": 0.999486033023494,
+      "mean_raw": 0.00012225450383254253,
+      "mean_adjusted": 0.0001904871562493071,
+      "std_raw": 0.022193207563235815,
+      "std_adjusted": 0.022186000470069297,
+      "n_diff_nonzero": 6370,
+      "mean_abs_diff": 6.840557393690116e-05,
+      "max_abs_diff": 0.009436690436432967,
+      "sign_disagreements": 84
+    },
+    "definition_raw": "log(Open[t+2]/Open[t+1])",
+    "definition_adjusted": "log(AdjOpen[t+2]/AdjOpen[t+1]), AdjOpen=Open*AdjClose/Close (source de Adj Close non confirmée ; dividendes à gérer dans le futur moteur de portefeuille)"
+  },
+  "dropped_rows": {
+    "rows_input": 6536,
+    "warmup_rows_dropped": 20,
+    "warmup_reason": "NaN de fenêtres glissantes (max fenêtre ~20 séances + lags/RSI)",
+    "warmup_last_dropped_date": "2000-10-27",
+    "tail_rows_without_target": 2,
+    "tail_reason": "pas de t+1/t+2 : cible non calculable (les 2 dernières séances)",
+    "rows_kept": 6514,
+    "first_decision_date": "2000-10-30",
+    "last_decision_date": "2026-09-25"
+  },
+  "volume_anomaly_dates_in_dataset": [
+    "2001-01-10",
+    "2001-03-16",
+    "2001-03-21",
+    "2008-09-19"
+  ],
+  "feature_columns": [
+    "return_cc_1",
+    "return_oo_1",
+    "overnight_gap",
+    "intraday_return",
+    "return_cc_lag_1",
+    "return_cc_lag_2",
+    "return_cc_lag_3",
+    "return_cc_lag_5",
+    "sma_ratio_5",
+    "sma_ratio_10",
+    "sma_ratio_20",
+    "volatility_5",
+    "volatility_10",
+    "volatility_20",
+    "rsi_14",
+    "volume_change_1",
+    "volume_ratio_20",
+    "hl_range_rel",
+    "close_position_hl"
+  ],
+  "split": {
+    "method": "chronological_by_target_date",
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "embargo_sessions": 1,
+    "required_embargo_sessions": 1,
+    "boundary_checks": {
+      "train_last_target_date": "2018-12-18",
+      "validation_first_decision_date": "2018-12-18",
+      "validation_last_target_date": "2022-11-03",
+      "test_first_decision_date": "2022-11-03",
+      "assert_train_target_le_validation_decision": true,
+      "assert_validation_target_le_test_decision": true
+    },
+    "n_embargo": 2,
+    "table": [
+      {
+        "split": "train",
+        "n_obs": 4560,
+        "decision_first": "2000-10-30T00:00:00.000",
+        "decision_last": "2018-12-14T00:00:00.000",
+        "target_first": "2000-11-01T00:00:00.000",
+        "target_last": "2018-12-18T00:00:00.000"
+      },
+      {
+        "split": "validation",
+        "n_obs": 976,
+        "decision_first": "2018-12-18T00:00:00.000",
+        "decision_last": "2022-11-01T00:00:00.000",
+        "target_first": "2018-12-20T00:00:00.000",
+        "target_last": "2022-11-03T00:00:00.000"
+      },
+      {
+        "split": "test",
+        "n_obs": 976,
+        "decision_first": "2022-11-03T00:00:00.000",
+        "decision_last": "2026-09-25T00:00:00.000",
+        "target_first": "2022-11-07T00:00:00.000",
+        "target_last": "2026-09-29T00:00:00.000"
+      },
+      {
+        "split": "embargo",
+        "n_obs": 2,
+        "decision_first": "2018-12-17T00:00:00.000",
+        "decision_last": "2022-11-02T00:00:00.000",
+        "target_first": "2018-12-19T00:00:00.000",
+        "target_last": "2022-11-04T00:00:00.000"
+      }
+    ]
+  },
+  "scaler": {
+    "method": "robust",
+    "fit_on": "train_only",
+    "n_fit_rows": 4560,
+    "fit_decision_date_range": [
+      "2000-10-30",
+      "2018-12-14"
+    ],
+    "parameters": {
+      "center_median": [
+        0.0004154646047347892,
+        0.0007065793016309861,
+        0.0003111465558776061,
+        0.00036651024224032547,
+        0.0004154646047347892,
+        0.0004154646047347892,
+        0.00041256757529450265,
+        0.00040618329720743895,
+        -0.0010829569487056934,
+        -0.0016591072437457388,
+        -0.004027659305568865,
+        0.013909455508939027,
+        0.01496465474598179,
+        0.016000035309798755,
+        51.48917552774774,
+        -0.007408032116748349,
+        0.9257669516126205,
+        0.02022727835742467,
+        0.5000000000021361
+      ],
+      "scale_iqr": [
+        0.019353516652038626,
+        0.019570354501007952,
+        0.009601820115853171,
+        0.016855107724614488,
+        0.019353516652038626,
+        0.019355238255592985,
+        0.01938015333816965,
+        0.019390284300946498,
+        0.021935653735436905,
+        0.0353267044536468,
+        0.05368287735190455,
+        0.013425936162405873,
+        0.012752841456755763,
+        0.01199452376050129,
+        17.653283007451805,
+        0.39636532017234555,
+        0.36327653784188985,
+        0.016178355337766247,
+        0.5388885831719751
+      ]
+    },
+    "prefix": "scaled_",
+    "target_scaled": false
+  },
+  "shapes": {
+    "train": [
+      4560,
+      27
+    ],
+    "validation": [
+      976,
+      27
+    ],
+    "test": [
+      976,
+      27
+    ]
+  },
+  "versions": {
+    "python": "3.12.3",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1"
+  }
+}

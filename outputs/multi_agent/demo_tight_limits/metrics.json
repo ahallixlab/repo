@@ -1,0 +1,22 @@
+{
+  "experiment": "demo_tight_limits",
+  "mode": "AUTO",
+  "model": "gru",
+  "threshold": 0.0,
+  "cycles": 976,
+  "final_value": 111941.69487880201,
+  "return": 0.11941694878802012,
+  "max_drawdown": -0.04431369722965628,
+  "n_orders_executed": 704,
+  "n_buy": 862,
+  "n_sell": 85,
+  "n_hold": 29,
+  "n_risk_rejected": 480,
+  "n_risk_modified": 382,
+  "n_human_rejected": 0,
+  "n_exec_failed": 13,
+  "fees_paid": 2790.058072225029,
+  "max_exposure": 0.2156985191296075,
+  "ledger_ok": true,
+  "ledger_blocks": 3907
+}

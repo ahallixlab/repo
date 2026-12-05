@@ -1,0 +1,37 @@
+# Étape 04 : campagne d'optimisation (Validation uniquement ; le Test n'est PAS chargé pendant le réglage).
+paths: {outputs_dir: outputs/optimization, models_dir: models/stage4}
+seeds: [42, 43]            # 2 graines par configuration (budget CPU : 1 cœur) ; la variabilité inter-graines sert de seuil de bruit
+final_seeds: [42, 43, 44]  # graines de la configuration finale
+sweep_budget: {max_epochs: 60, patience: 8}   # budget réduit pour la campagne ; identique pour tous les essais
+huber_delta_rule: train_target_std            # delta de Huber = écart-type de la target Train (calculé sur Train uniquement)
+base:                      # = configuration de l'étape 3 (points de départ)
+  optimizer: adam
+  lr: 0.001
+  weight_decay: 0.0
+  momentum: 0.9
+  batch_size: 32
+  loss: mse
+  scheduler: null
+  norm: null
+  head_dropout: 0.0
+  hidden_size: 32
+  num_layers: 1
+  dropout: 0.0
+  lookback: 30
+  clip: 1.0
+# Plan "un facteur à la fois" autour de la base : facteur -> {niveau: surcharges}
+factors:
+  optimizer: {sgd: {optimizer: sgd, lr: 0.01, momentum: 0.9}, adamw: {optimizer: adamw, weight_decay: 0.01}}
+  batch_size: {16: {batch_size: 16}, 64: {batch_size: 64}}
+  loss: {mae: {loss: mae}, huber: {loss: huber}}
+  learning_rate: {5e-4: {lr: 0.0005}, 1e-4: {lr: 0.0001}}
+  scheduler: {plateau: {scheduler: plateau}}
+  normalization: {batch: {norm: batch}, layer: {norm: layer}}
+  regularization:
+    head_dropout_0.2: {head_dropout: 0.2}
+    head_dropout_0.4: {head_dropout: 0.4}
+    adam_l2_1e-3: {weight_decay: 0.001}
+    adamw_wd_0.1: {optimizer: adamw, weight_decay: 0.1}
+    two_layers_dropout_0.2: {num_layers: 2, dropout: 0.2}
+  capacity: {hidden_16: {hidden_size: 16}, hidden_64: {hidden_size: 64}}
+  lookback: {lookback_10: {lookback: 10}, lookback_60: {lookback: 60}}

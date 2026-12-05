@@ -1,0 +1,19 @@
+# Pour ré-exécuter les notebooks (Python 3.10+) :  pip install -r requirements-notebooks.txt
+jupyter
+ipykernel
+numpy
+pandas
+matplotlib
+pyyaml
+scikit-learn
+joblib
+plotly
+streamlit
+yfinance
+cryptography
+# Notebooks 03, 04, 05, 06 et mise à jour quotidienne (modèles gelés) :
+torch
+# Notebook 07, démo EVM en mémoire (optionnelle) :
+web3
+eth-tester[py-evm]
+py-solc-x

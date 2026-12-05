@@ -1,0 +1,11 @@
+# SECRETS - ne jamais publier
+keys/
+*.key
+DTS_CLES_PRIVEES*/
+.env
+# environnement / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/daily_live/.update.lock

@@ -1,0 +1,9 @@
+{
+  "sharpe_annual": 0.9580153199869502,
+  "se_annual": 0.5085930616245649,
+  "ci_low": -0.03880876358415717,
+  "ci_high": 1.9548394035580574,
+  "n_obs": 976,
+  "years_observed": 3.873015873015873,
+  "years_needed_for_significance": 4.1931597941248855
+}

@@ -1,0 +1,28 @@
+{
+ "started_utc": "2026-11-29T23:19:16Z",
+ "root": "/home/claude/work/DeepTradeSim_Projet_Ahmed_Ahalli_MAJ_2026-11-29/DeepTradeSim_Projet_Final/PROJET_COMPLET",
+ "dry_run": false,
+ "integrity_before": "PASS",
+ "data": {
+  "last_known_date_before": "2026-11-27",
+  "last_closed_session_expected": "2026-11-27",
+  "source": "csv",
+  "new_sessions": []
+ },
+ "plan": {
+  "last_date": "2026-11-27",
+  "experiments": {
+   "live_continuation": {
+    "new_decision_dates": [],
+    "settle_pending": null
+   },
+   "live_fresh_100k": {
+    "new_decision_dates": [],
+    "settle_pending": null
+   }
+  },
+  "has_work": false
+ },
+ "message": "Aucune nouvelle séance à traiter (date déjà traitée ou aucune donnée nouvelle). Aucun bloc créé, aucun fichier modifié.",
+ "status": "NO_NEW_DATA"
+}

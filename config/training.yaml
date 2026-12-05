@@ -1,0 +1,27 @@
+# Paramètres centralisés de l'étape 03 (LSTM / GRU). Chemins relatifs à la racine du projet.
+# Ces valeurs sont des POINTS DE DÉPART, pas des valeurs optimales (l'optimisation est l'objet de l'étape 04).
+paths:
+  processed_dir: data/processed
+  models_dir: models
+  outputs_dir: outputs/training
+
+seed: 42                  # Python, NumPy, PyTorch
+device: auto              # auto = CUDA si détecté, sinon CPU ; "cpu" force le CPU
+
+data:
+  lookback_window: 30     # nombre de séances (decision_date incluse) vues par le réseau
+  target_column: target   # = target_raw = log(Open[t+2]/Open[t+1]), NON scalée
+
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0
+  max_epochs: 100
+  patience: 10            # early stopping sur la loss Validation
+  min_delta: 0.0          # amélioration minimale pour réinitialiser la patience
+  gradient_clip_norm: 1.0
+  shuffle_train: false    # False = ordre chronologique conservé (référence reproductible)
+
+models:
+  lstm: {hidden_size: 32, num_layers: 1, dropout: 0.0}
+  gru:  {hidden_size: 32, num_layers: 1, dropout: 0.0}

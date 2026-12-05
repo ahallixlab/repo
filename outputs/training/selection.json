@@ -1,0 +1,23 @@
+{
+  "criterion": "lowest validation MSE among LSTM/GRU best checkpoints",
+  "validation_mse": {
+    "zero_return": 0.0003239547475618197,
+    "train_mean": 0.0003239571148510808,
+    "lstm": 0.00034962710403487087,
+    "gru": 0.00038117337578560137
+  },
+  "selected_deep_model": "lstm",
+  "best_epoch": {
+    "lstm": 9,
+    "gru": 23
+  },
+  "beats_zero_on_validation": {
+    "lstm": false,
+    "gru": false
+  },
+  "beats_train_mean_on_validation": {
+    "lstm": false,
+    "gru": false
+  },
+  "test_consulted_before_selection": false
+}

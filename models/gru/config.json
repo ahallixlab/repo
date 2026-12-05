@@ -1,0 +1,23 @@
+{
+  "kind": "gru",
+  "seed": 42,
+  "lookback_window": 30,
+  "n_features": 19,
+  "model": {
+    "hidden_size": 32,
+    "num_layers": 1,
+    "dropout": 0.0
+  },
+  "training": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "max_epochs": 100,
+    "patience": 10,
+    "min_delta": 0.0,
+    "gradient_clip_norm": 1.0,
+    "shuffle_train": false
+  },
+  "device": "cpu",
+  "n_parameters": 5121
+}

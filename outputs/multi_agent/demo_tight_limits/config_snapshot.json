@@ -1,0 +1,25 @@
+{
+  "hash": "e8852a52f16d5bcc111e50c59e02a2fba24eca3da1c5af3f7771b5e76db1040c",
+  "name": "demo_tight_limits",
+  "model_kind": "gru",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mode": "AUTO",
+  "period": "test",
+  "trading": {
+    "capital": 100000.0,
+    "fee_rate": 0.001,
+    "slippage_rate": 0.0005,
+    "max_exposure_fraction": 0.2,
+    "max_order_value": 5000.0,
+    "min_order_value": 100.0,
+    "order_fraction": 0.15,
+    "signal_threshold": 0.0,
+    "max_seed_disagreement": null,
+    "effective_threshold": 0.0
+  },
+  "description": "M\u00c9CANIQUE : limites serr\u00e9es => MODIFIED/REJECTED"
+}

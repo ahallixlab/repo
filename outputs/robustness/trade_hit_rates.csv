@@ -1,0 +1,5 @@
+mesure,gagnants,n,taux,ic95_bas,ic95_haut
+DeepTradeSim — lots clôturés,1,1,1.0,0.20654931437723742,1.0
+DeepTradeSim — lots clôturés + ouverts (latent),7,7,1.0,0.6456695649333126,1.0
+DeepTradeSim — signaux BUY suivis d'une hausse (décision),19,39,0.48717948717948717,0.3386517532986201,0.6380063711554204
+Règle SMA 20/50 — lots clôturés,69,97,0.711340206185567,0.6144813647096283,0.7920974420577546

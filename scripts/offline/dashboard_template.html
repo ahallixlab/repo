@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepTradeSim — Dashboard hors ligne</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#dde1e8;--acc:#0b5cab;--ok:#0a7d3b;--ko:#b42318;--warn:#8a5a00;--warnbg:#fff4de}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--card:#181e28;--ink:#e8ecf3;--mute:#9aa5b8;--line:#2a3342;--acc:#6fb1ff;--ok:#4cd387;--ko:#ff8a80;--warn:#ffc65c;--warnbg:#33260a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:18px 20px 0;max-width:1150px;margin:0 auto}h1{margin:0;font-size:24px}header p{margin:2px 0 10px;color:var(--mute)}
+nav{display:flex;gap:4px;flex-wrap:wrap;max-width:1150px;margin:0 auto;padding:0 20px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+nav button.on{color:var(--acc);border-color:var(--acc)}main{max-width:1150px;margin:0 auto;padding:16px 20px 50px}
+section{display:none}section.on{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+h2{font-size:18px;margin:0 0 8px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.kpi b{display:block;font-size:24px}.kpi span{color:var(--mute);font-size:12.5px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.g{color:var(--ok)}.r{color:var(--ko)}code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-all}.note{color:var(--mute);font-size:13.5px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;margin:10px 0}a.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card)}.flow span{color:var(--mute)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+</style></head><body>
+<header><h1>DeepTradeSim — Dashboard hors ligne</h1><p>Système multi-agents d'investissement <b>simulé</b> sur Cisco (CSCO) · aucun trading réel · généré le __BUILT__ · aucun serveur nécessaire</p></header>
+<nav id="nav"><button data-t="t1" class="on">Vue d'ensemble</button><button data-t="t2">Modèle (LSTM/GRU)</button><button data-t="t3">Agents</button><button data-t="t4">Backtest &amp; risque</button><button data-t="t5">Blockchain</button><button data-t="t6">Limites &amp; honnêteté</button></nav>
+<main>
+<section id="t1" class="on">
+ <div class="kpis"><div class="kpi"><b>__FINAL__ $</b><span>Valeur finale, capital initial 100 000 $ ( __START__ → __END__ )</span></div><div class="kpi"><b>__RET__</b><span>Rendement DeepTradeSim (Buy &amp; Hold : __BHRET__)</span></div><div class="kpi"><b>__DD__</b><span>Drawdown maximal (Buy &amp; Hold : __BHDD__)</span></div><div class="kpi"><b>__SH__</b><span>Sharpe (Buy &amp; Hold : __BHSH__)</span></div></div>
+ <div class="card"><div id="c_equity"></div><p class="note">Les triangles marquent les 8 ordres exécutés pendant le backtest (7 achats, 1 vente). Le segment live en ajoute 8 autres après septembre 2026 (__NBUY__ ordres exécutés au total dans la chaîne). Le gain est en grande partie <b>latent</b> : l'action détenue est valorisée au dernier cours, presque rien n'a été vendu.</p></div>
+ <div class="two"><div class="card"><div id="c_expo"></div></div><div class="card"><div id="c_dd"></div></div></div>
+ <div class="card"><h2>Comment passe-t-on de 100 000 $ à __FINAL__ $ ?</h2><p>Environ <b>la moitié du capital seulement</b> a été investie : 6 lots d'actions achetés en 2024 vers 45–48 $, encore détenus fin septembre 2026 (cours ≈ 106,5 $). Le reste est resté en cash. Le profit vient de la hausse de l'action pendant que le système la détenait.</p><table><tr><th>Date d'achat</th><th>Actions</th><th>Prix d'achat</th></tr>__LOTS__</table></div>
+</section>
+<section id="t2">
+ <div class="card"><h2>Ce que le modèle sait vraiment prédire</h2><div class="kpis"><div class="kpi"><b>__IC__</b><span>Corrélation prévision/réalité (IC de Pearson)</span></div><div class="kpi"><b>__DIR__</b><span>Direction juste (hasard ≈ 50 %)</span></div><div class="kpi"><b>__R2__</b><span>Gain vs « prévoir zéro » (R² hors échantillon)</span></div><div class="kpi"><b>__POSP__</b><span>Prévisions positives (le modèle prédit presque toujours « hausse »)</span></div></div>
+ <p class="note">Sur __NF__ prévisions hors échantillon, les signaux d'achat n'ont été suivis d'une hausse que dans __HIT__ des cas : le pouvoir prédictif est très faible.</p><div id="c_pred"></div></div>
+</section>
+<section id="t3">
+ <div class="card"><h2>Les 4 agents autonomes</h2><div class="flow"><div><b>1. Prévision</b><br>LSTM/GRU gelé</div><span>→</span><div><b>2. Stratégie</b><br>BUY / SELL / HOLD (seuil ±0,3 %)</div><span>→</span><div><b>3. Risque</b><br>plafond d'exposition, montant minimum</div><span>→</span><div><b>4. Exécution</b><br>ordres virtuels + coûts</div><span>→</span><div><b>Blockchain</b><br>chaque événement signé</div></div></div>
+ <div class="two"><div class="card"><div id="c_act"></div><p class="note">HOLD est la décision par défaut : un rendement prévu est presque toujours petit.</p></div><div class="card"><div id="c_buyflow"></div><p class="note">Sur 39 signaux d'achat, la plupart ont été rejetés par l'agent Risque (plafond d'exposition atteint / montant sous le minimum). C'est pourquoi il y a si peu d'ordres.</p></div></div>
+</section>
+<section id="t4">
+ <div class="card"><h2>Performance et risque</h2><table><tr><th>Mesure</th><th>DeepTradeSim</th><th>Buy &amp; Hold</th></tr><tr><td>Rendement total</td><td>__RET__</td><td>__BHRET__</td></tr><tr><td>Drawdown maximal</td><td>__DD__</td><td>__BHDD__</td></tr><tr><td>Sharpe</td><td>__SH__</td><td>__BHSH__</td></tr><tr><td>Durée</td><td colspan="2">__YEARS__ ans · coûts de transaction et glissement inclus</td></tr></table></div>
+ <div class="card"><h2>Test « placebo » : le résultat est-il dû au hasard ?</h2><p class="note">Des stratégies aléatoires avec la même exposition donnent un résultat moyen proche du nôtre. Un p-value élevé = on ne peut pas exclure le hasard.</p><table><tr><th>Mesure</th><th>Observé</th><th>Moyenne placebo</th><th>p-value</th></tr>__PLAC__</table></div>
+</section>
+<section id="t5">
+ <div class="kpis"><div class="kpi"><b>__NB__</b><span>Blocs (0 → __HEADIDX__)</span></div><div class="kpi"><b>__NTX__</b><span>Transactions signées</span></div></div>
+ <div class="card"><h2>Clé de sécurité = empreinte SHA-256 de la tête de chaîne</h2><p><code>__HEAD__</code></p><p class="note">Chaque bloc contient le hash du précédent : modifier un événement ancien change tous les hash suivants, donc cette empreinte. Annoncée hors du projet, elle permet de détecter toute version modifiée.</p>
+ <p><a class="btn" href="verifier_blockchain_hors_ligne.html">▶ Ouvrir le vérificateur (recalcul complet dans le navigateur)</a></p><p class="note">Le vérificateur doit rester dans le même dossier que cette page.</p></div>
+ <div class="two"><div class="card"><div id="c_tx"></div></div><div class="card"><div id="c_cum"></div></div></div>
+ <div class="card"><h2>Ordres réellement exécutés dans la chaîne</h2><table><tr><th>Bloc</th><th>Date</th><th>Sens</th><th>Actions</th><th>Prix</th><th>Coûts</th></tr>__FILLS__</table><p class="note">Tous les autres jours sont des décisions HOLD ou des signaux rejetés par le risque : ils sont enregistrés aussi, mais ne changent pas le portefeuille.</p></div>
+</section>
+<section id="t6">
+ <div class="card"><h2>Lecture honnête des résultats</h2>
+ <div class="warn"><b>Simulation uniquement.</b> Aucun achat réel. Ce projet démontre une architecture (prévision → décision → risque → exécution → registre vérifiable), pas une stratégie rentable.</div>
+ <ul><li>Le Buy &amp; Hold a fait mieux (__BHRET__ contre __RET__) : le gain vient surtout d'un marché haussier.</li><li>Le modèle prédit très faiblement (IC __IC__, direction __DIR__) : on ne peut pas affirmer qu'il crée de la valeur.</li><li>Un seul actif, une seule période : rien ne garantit un gain en réel.</li><li>La blockchain détecte une modification ; elle ne l'empêche pas, et ne garantit ni l'exactitude des prévisions ni la rentabilité. Chaîne locale, mono-autorité.</li><li>Les blocs « REPLAY_FORWARD » sont des rejeux de séances passées ; seuls les blocs « LIVE_DAILY » sont ajoutés le jour même.</li></ul></div>
+</section>
+</main>
+<script>__PLOTLY__</script>
+<script>
+const F=__FIGS__;const map={c_equity:"equity",c_dd:"dd",c_expo:"expo",c_pred:"pred",c_act:"act",c_buyflow:"buyflow",c_tx:"tx",c_cum:"cum"};
+const drawn={};function draw(sec){document.querySelectorAll("#"+sec+" [id^=c_]").forEach(d=>{if(drawn[d.id])return;drawn[d.id]=1;const f=F[map[d.id]];Plotly.newPlot(d,f.data,f.layout,{responsive:true,displaylogo:false})})}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on");draw(b.dataset.t);window.dispatchEvent(new Event("resize"))});
+draw("t1");
+</script></body></html>
