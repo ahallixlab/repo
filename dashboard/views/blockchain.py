@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -94,11 +95,27 @@ def render(root: Path) -> None:
     chain, df, bdf = b
     v = S.get_verification(root, key, chain)
     sm = M.summary(chain)
+    # --- Affichage : segment live seul (blocs 983 → N) ou chaîne complète. Affichage UNIQUEMENT : la chaîne et sa vérification restent complètes.
+    split = chain.get("registry_split")
+    live_only = False
+    if key == "unified" and split:
+        mode = st.segmented_control("Affichage", ["live", "full"], default="live", key="bc_view",
+                                    format_func=lambda k: f"Segment live seul (blocs {split} → {len(chain['blocks']) - 1})" if k == "live" else "Chaîne complète (historique + live)") or "live"
+        live_only = mode == "live"
+    if live_only:
+        bdf = bdf[bdf["Bloc"] >= split].reset_index(drop=True)
+        df = df[df["Bloc"] >= split].reset_index(drop=True)
+        lb = chain["blocks"][split:]
+        lts = [x["timestamp"] for x in lb if x["timestamp"]]
+        sm = {**sm, "blocks": len(lb), "transactions": sum(len(x["transactions"]) for x in lb), "types": Counter(t["tx_type"] for x in lb for t in x["transactions"]),
+              "first_ts": min(lts) if lts else None, "last_ts": max(lts) if lts else None}
+        K.note(f"<b>Segment live</b> : blocs {split} → {len(chain['blocks']) - 1} (REPLAY_FORWARD + LIVE_DAILY), enregistrés à partir de {M.utc(sm['first_ts'])}. "
+               f"La vérification porte sur la <b>chaîne complète</b> (le bloc {split} est lié par hash au dernier bloc de l'historique).", "blue")
     rep_ok = v is not None and v["report"]["result"] == "PASS"
     K.kpis([("Total Blocks", fmt_int(sm["blocks"]), None, None), ("Total Transactions", fmt_int(sm["transactions"]), None, None), ("Public Signers", fmt_int(sm["signers"]), "clés publiques Ed25519", None),
             ("Event Types", fmt_int(len(sm["types"])), None, None), ("Verification Status", ("VALIDE" if rep_ok else "ANOMALIES") if v else "n/d", "calculé à l'instant", "ok" if rep_ok else ("bad" if v else None))], cols=5)
 
-    if key == "unified":
+    if key == "unified" and not live_only:
         _unified_banner(chain)
     tabs = st.tabs(["Overview", "Block Explorer", "Transaction Explorer", "Signatures", "Merkle Tree", "Verification", "Integrity Tests", "Export & Proofs"])
 
@@ -137,13 +154,13 @@ def render(root: Path) -> None:
 
     # ------------------------------------------------------------ blocks
     with tabs[1]:
-        n = len(bdf)
-        lo, hi = st.slider("Intervalle d'index", 0, n - 1, (max(0, n - 25), n - 1), key=f"blk_rng_{key}")
+        b_min, b_max = int(bdf["Bloc"].min()), int(bdf["Bloc"].max())
+        lo, hi = st.slider("Intervalle d'index", b_min, b_max, (max(b_min, b_max - 24), b_max), key=f"blk_rng_{key}_{live_only}")
         view = bdf[(bdf["Bloc"] >= lo) & (bdf["Bloc"] <= hi)].sort_values("Bloc", ascending=False).drop(columns=["_ts", "Hash précédent", "Racine de Merkle"])
         ev = K.df(view, hide_index=True, height=290, on_select="rerun", selection_mode="single-row", key=f"blk_tbl_{key}")
         sel_rows = (ev.selection.rows if ev is not None and hasattr(ev, "selection") else []) or []
         default = int(view.iloc[sel_rows[0]]["Bloc"]) if sel_rows else int(hi)
-        i = int(st.number_input("Aller au bloc n°", 0, n - 1, default, key=f"blk_idx_{key}_{default}"))
+        i = int(st.number_input("Aller au bloc n°", b_min, b_max, default, key=f"blk_idx_{key}_{live_only}_{default}"))
         with K.card(f"Bloc {i}", "sélectionnez une ligne ou saisissez un index"):
             _block_detail(chain, i)
 
